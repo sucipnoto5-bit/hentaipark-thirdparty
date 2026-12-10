@@ -1,0 +1,266 @@
+{
+  "name": "HentaiPark 第三方源",
+  "apiVersion": 2,
+  "sources": [
+    {
+      "key": "adultovip",
+      "name": "Adulto VIP",
+      "category": "gallery",
+      "type": "comic",
+      "file": "adultovip.js",
+      "description": "巴西成人图集，走官方 REST 接口",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "anyshemale",
+      "name": "AnyShemale",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "anyshemale.js",
+      "description": "跨性别成人视频，支持最新与搜索"
+    },
+    {
+      "key": "bemyhole",
+      "name": "BeMyHole",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "bemyhole.js",
+      "description": "欧美成人视频，支持最新与搜索"
+    },
+    {
+      "key": "bodgirls",
+      "name": "BodGirls",
+      "category": "gallery",
+      "type": "comic",
+      "file": "bodgirls.js",
+      "description": "欧美写真图集，走官方 REST 接口",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "camstreams",
+      "name": "CamStreams",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "recording",
+      "file": "camstreams.js",
+      "description": "欧美录播视频，支持最新、热门与搜索"
+    },
+    {
+      "key": "cloudbate",
+      "name": "CloudBate",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "recording",
+      "file": "cloudbate.js",
+      "description": "直播录播视频，支持最新与搜索"
+    },
+    {
+      "key": "e621",
+      "name": "e621",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "comic",
+      "category": "illustration",
+      "file": "e621.js",
+      "description": "兽向插画与动图，官方 API，支持标签与分级筛选"
+    },
+    {
+      "key": "femdomvc",
+      "name": "FemdomVC",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "femdomvc.js",
+      "description": "女性主导题材成人视频，支持最新与搜索"
+    },
+    {
+      "key": "hardsexvids",
+      "name": "HardSexVids",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "hardsexvids.js",
+      "description": "欧美成人视频，支持最新与搜索"
+    },
+    {
+      "key": "hentai4free",
+      "name": "Hentai4Free",
+      "category": "doujin",
+      "type": "comic",
+      "file": "hentai4free.js",
+      "description": "英文本子图集，走官方 REST 接口",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "hentaiera",
+      "name": "HentaiEra",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "comic",
+      "category": "doujin",
+      "file": "hentaiera.js",
+      "description": "英文本子与同人志图集，支持分类、搜索与整套原图阅读"
+    },
+    {
+      "key": "kissjav",
+      "name": "KissJAV",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "jav",
+      "file": "kissjav.js",
+      "description": "韩国与日本成人视频，支持最新与搜索"
+    },
+    {
+      "key": "multporn",
+      "name": "Multporn",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "comic",
+      "category": "doujin",
+      "file": "multporn.js",
+      "description": "欧美与同人漫画，支持分类、搜索与整套原图阅读"
+    },
+    {
+      "key": "nudostar",
+      "name": "NudoStar",
+      "category": "gallery",
+      "type": "comic",
+      "file": "nudostar.js",
+      "description": "欧美图集与写真，走官方 REST 接口",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "pornhat",
+      "name": "PornHat",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "pornhat.js",
+      "description": "综合成人视频目录，支持分类、搜索与 HLS 播放"
+    },
+    {
+      "key": "punishbang",
+      "name": "PunishBang",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "punishbang.js",
+      "description": "成人视频，支持最新与搜索"
+    },
+    {
+      "key": "reachporn",
+      "name": "ReachPorn",
+      "category": "gallery",
+      "type": "comic",
+      "file": "reachporn.js",
+      "description": "欧美图集与评测，走官方 REST 接口",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "ruleporn",
+      "name": "RulePorn",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "ruleporn.js",
+      "description": "同人题材成人视频，支持最新与搜索"
+    },
+    {
+      "key": "shemale6",
+      "name": "Shemale6",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "shemale6.js",
+      "description": "跨性别成人视频，支持最新与搜索"
+    },
+    {
+      "key": "sunporno",
+      "name": "SunPorno",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "sunporno.js",
+      "description": "综合成人视频，支持最新与搜索"
+    },
+    {
+      "key": "thepornlist",
+      "name": "ThePornList",
+      "category": "gallery",
+      "type": "comic",
+      "file": "thepornlist.js",
+      "description": "欧美图集与站点评测，走官方 REST 接口",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6"
+    },
+    {
+      "key": "theyarehuge",
+      "name": "TheyAreHuge",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "theyarehuge.js",
+      "description": "欧美巨乳视频，支持最新、热门与搜索"
+    },
+    {
+      "key": "thothub",
+      "name": "ThotHub",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "thothub.js",
+      "description": "创作者泄露视频，支持最新与搜索"
+    },
+    {
+      "key": "watchporn",
+      "name": "WatchPorn",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "watchporn.js",
+      "description": "综合成人视频，支持最新与搜索"
+    },
+    {
+      "key": "xhomealone",
+      "name": "XHomeAlone",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "recording",
+      "file": "xhomealone.js",
+      "description": "直播录播视频，支持最新与搜索"
+    },
+    {
+      "key": "xxbrits",
+      "name": "XXBrits",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "xxbrits.js",
+      "description": "英国成人视频，支持首页与搜索"
+    }
+  ]
+}

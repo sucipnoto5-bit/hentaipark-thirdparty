@@ -1,0 +1,313 @@
+/*
+ * KernelVideoSharing（KVS）通用站点插件模板。
+ *
+ * 这个文件不是可直接安装的插件，而是 tools/build_kvs_sources.mjs 的输入模板。
+ * 生成时把下面的 CONFIG 占位符替换成实际站点配置，产出一个独立的 <key>.js。
+ *
+ * 模板覆盖 KVS 的标准结构：
+ *   列表   /latest-updates/{n}/、/popular/{n}/、/search/{q}/{n}/
+ *   卡片   .item > a[href] + img[data-original|src]
+ *   详情   video_url / video_alt_url / video_alt_url2 … 里是带清晰度的 MP4
+ *   封面   contents/videos_screenshots/…
+ */
+(function () {
+'use strict';
+
+const CONFIG = {
+  "key": "bemyhole",
+  "name": "BeMyHole",
+  "version": "0.0.1",
+  "category": "adult",
+  "color": "#D32F2F",
+  "language": "en",
+  "description": "欧美成人视频，支持热门与搜索",
+  "base": "https://www.bemyhole.com",
+  "domains": [
+    "bemyhole.com"
+  ],
+  "detailPath": "^/v/[^/]+/$",
+  "idPattern": "^/v/[^/]+/$",
+  "linkPatterns": [
+    "bemyhole\\.com/(/v/[^/]+/)"
+  ],
+  "feeds": [
+    {
+      "key": "popular",
+      "label": "热门",
+      "path": "/popular/"
+    }
+  ],
+  "defaultFeed": "popular",
+  "searchHint": "用标题关键词搜索",
+  "i18n": {
+    "zh-Hant": {
+      "欧美成人视频，支持热门与搜索": "欧美成人视频，支持热门与搜索",
+      "用标题关键词搜索": "用标题关键词搜索",
+      "视频列表解析失败": "视频列表解析失败",
+      "视频编号无效": "视频编号无效",
+      "视频页面解析失败": "视频页面解析失败",
+      "此视频没有可用的媒体地址": "此视频没有可用的媒体地址"
+    },
+    "ja": {
+      "欧美成人视频，支持热门与搜索": "欧美成人视频，支持热门与搜索",
+      "用标题关键词搜索": "用标题关键词搜索",
+      "视频列表解析失败": "视频列表解析失败",
+      "视频编号无效": "视频编号无效",
+      "视频页面解析失败": "视频页面解析失败",
+      "此视频没有可用的媒体地址": "此视频没有可用的媒体地址"
+    },
+    "ko": {
+      "欧美成人视频，支持热门与搜索": "欧美成人视频，支持热门与搜索",
+      "用标题关键词搜索": "用标题关键词搜索",
+      "视频列表解析失败": "视频列表解析失败",
+      "视频编号无效": "视频编号无效",
+      "视频页面解析失败": "视频页面解析失败",
+      "此视频没有可用的媒体地址": "此视频没有可用的媒体地址"
+    },
+    "en": {
+      "欧美成人视频，支持热门与搜索": "欧美成人视频，支持热门与搜索",
+      "用标题关键词搜索": "用标题关键词搜索",
+      "视频列表解析失败": "视频列表解析失败",
+      "视频编号无效": "视频编号无效",
+      "视频页面解析失败": "视频页面解析失败",
+      "此视频没有可用的媒体地址": "此视频没有可用的媒体地址"
+    },
+    "es": {
+      "欧美成人视频，支持热门与搜索": "欧美成人视频，支持热门与搜索",
+      "用标题关键词搜索": "用标题关键词搜索",
+      "视频列表解析失败": "视频列表解析失败",
+      "视频编号无效": "视频编号无效",
+      "视频页面解析失败": "视频页面解析失败",
+      "此视频没有可用的媒体地址": "此视频没有可用的媒体地址"
+    },
+    "ru": {
+      "欧美成人视频，支持热门与搜索": "欧美成人视频，支持热门与搜索",
+      "用标题关键词搜索": "用标题关键词搜索",
+      "视频列表解析失败": "视频列表解析失败",
+      "视频编号无效": "视频编号无效",
+      "视频页面解析失败": "视频页面解析失败",
+      "此视频没有可用的媒体地址": "此视频没有可用的媒体地址"
+    },
+    "ar": {
+      "欧美成人视频，支持热门与搜索": "欧美成人视频，支持热门与搜索",
+      "用标题关键词搜索": "用标题关键词搜索",
+      "视频列表解析失败": "视频列表解析失败",
+      "视频编号无效": "视频编号无效",
+      "视频页面解析失败": "视频页面解析失败",
+      "此视频没有可用的媒体地址": "此视频没有可用的媒体地址"
+    }
+  }
+};
+const BASE = CONFIG.base;
+const pageOf = value => Math.max(1, Math.floor(Number(value) || 1));
+
+function idOf(value) {
+  const id = String(value == null ? '' : value);
+  if (!new RegExp(CONFIG.idPattern).test(id)) throw Park.error('NOT_FOUND', '视频编号无效');
+  return id;
+}
+
+// 封面和图片来自站点自身或 CDN，只校验公网 HTTPS。
+function imageUrl(value, base) {
+  try {
+    const url = new URL(String(value || '').trim(), base);
+    if (url.protocol !== 'https:' || url.port || url.username || url.password) return '';
+    return Park.url.parse(url.href, base, [url.hostname])?.href || '';
+  } catch (_) { return ''; }
+}
+
+function parseDuration(text) {
+  const match = /^\d{1,2}:\d{2}(?::\d{2})?$/.exec(String(text || '').trim());
+  return match ? match[0] : undefined;
+}
+
+// KVS 卡片有两种写法：容器包住 a（.th > a.card-image），或 a 自身就是 .item。
+// 两种情况都按「找到 a、再取其内部 img」处理。
+function cardOf(link) {
+  const href = link.getAttribute('href') || '';
+  let url;
+  try { url = new URL(href, BASE); } catch (_) { return null; }
+  if (url.origin !== BASE || !new RegExp(CONFIG.detailPath).test(url.pathname)) return null;
+  const scope = link.closest('.th, .item, .video-item, article') || link;
+  const img = link.querySelector('img') || scope.querySelector('img');
+  const cover = imageUrl(img?.getAttribute('data-original') || img?.getAttribute('data-webp')
+    || img?.getAttribute('src'), url.href);
+  const title = String(link.getAttribute('title') || img?.getAttribute('alt') || Park.html.text(link)).trim();
+  if (!cover || !title) return null;
+  const duration = parseDuration(Park.html.text(scope.querySelector('.duration, .time, .video-duration')));
+  const quality = Park.html.text(scope.querySelector('.quality, .video-quality'));
+  return {
+    id: url.pathname,
+    title,
+    cover,
+    url: url.href,
+    coverAspect: 16 / 9,
+    duration,
+    badge: quality || undefined,
+  };
+}
+
+// 搜索无结果时返回空数组；列表页为空才是解析失败，由调用方判断。
+function parseList(html, allowEmpty = false) {
+  const doc = Park.html.parse(html);
+  const items = [], seen = new Set();
+  for (const link of doc.querySelectorAll('a[href]')) {
+    const row = cardOf(link);
+    if (!row || seen.has(row.id)) continue;
+    seen.add(row.id);
+    items.push(row);
+  }
+  if (!items.length && !allowEmpty) throw Park.error('PARSE', '视频列表解析失败');
+  return items;
+}
+
+function hasNext(html, page) {
+  const doc = Park.html.parse(html);
+  for (const a of doc.querySelectorAll('a[href]')) {
+    const match = /\/(\d+)\/?$/.exec(a.getAttribute('href') || '');
+    if (match && Number(match[1]) === page + 1) return true;
+  }
+  return false;
+}
+
+// 详情页的播放地址写在 video_url / video_alt_url / video_alt_url2 变量里。
+function mediaOf(html) {
+  const out = [], seen = new Set();
+  const patterns = [
+    /video_url\s*:\s*'([^']+)'/g,
+    /video_url\s*:\s*"([^"]+)"/g,
+    /video_alt_url(\d*)\s*:\s*'([^']+)'/g,
+    /video_alt_url(\d*)\s*:\s*"([^"]+)"/g,
+  ];
+  for (const pattern of patterns) {
+    for (const match of html.matchAll(pattern)) {
+      const raw = match[2] || match[1];
+      if (!raw || seen.has(raw)) continue;
+      seen.add(raw);
+      out.push(raw);
+    }
+  }
+  // 清晰度文字与地址一一对应，取同名的 video_url_text / video_alt_url_text。
+  const labels = [...html.matchAll(/video(?:_alt)?_url(?:\d*)_text\s*:\s*['"]([^'"]+)['"]/g)]
+    .map(match => match[1]);
+  return out.map((raw, index) => ({raw, label: labels[index] || ''}));
+}
+
+Park.register({
+  i18n: CONFIG.i18n,
+  key: CONFIG.key, name: CONFIG.name, version: CONFIG.version, minAppVersion: '0.13.6',
+  type: 'video', category: CONFIG.category, language: CONFIG.language || 'en', color: CONFIG.color,
+  homepage: BASE + '/',
+  description: CONFIG.description,
+  domains: CONFIG.domains,
+  network: {mode: 'native', vpnHint: true},
+  media: {mode: 'native', scope: 'session', origin: BASE},
+  imageHeaders: {Referer: BASE + '/'},
+  linkPatterns: CONFIG.linkPatterns,
+  idPattern: CONFIG.idPattern,
+  defaultFeed: CONFIG.defaultFeed,
+  feeds: CONFIG.feeds,
+  searchHint: CONFIG.searchHint,
+  browseLayout: 'grid',
+
+  async page(path) {
+    // 部分 KVS 站点对未知路径返回 404 但仍渲染完整列表，404 也读正文。
+    const response = await this.http.get(BASE + path, {timeout: 30000, allowStatus: [404]});
+    this.http.ensureOk(response, [404]);
+    return response.body;
+  },
+  async listing(path, page) {
+    const html = await this.page(path + (page > 1 ? page + '/' : ''));
+    return {items: parseList(html), page, hasNext: hasNext(html, page)};
+  },
+  async feed(key, req) {
+    const feed = CONFIG.feeds.find(item => item.key === key);
+    if (!feed) throw Park.error('CONFIG', '未知列表');
+    const page = pageOf(req.page);
+    // singlePage：该站翻页返回同一批内容，只提供第一页。
+    if (feed.singlePage) {
+      const html = await this.page(feed.path);
+      return {items: parseList(html), page: 1, hasNext: false};
+    }
+    return this.listing(feed.path, page);
+  },
+  async search(req) {
+    const keyword = String(req.keyword || '').trim();
+    if (!keyword) return {items: [], page: 1, hasNext: false};
+    const page = pageOf(req.page);
+    // searchPath 默认 /search/{q}/{n}/；个别站点用别的路径（如 /s/{q}/）。
+    const pattern = CONFIG.searchPath || '/search/{q}/{n}';
+    const path = pattern
+      .replace('{q}', encodeURIComponent(keyword))
+      .replace('{n}', page > 1 ? page + '/' : '');
+    const html = await this.page(path);
+    // 搜索没有匹配时原站也返回正常页面，空结果不算解析失败。
+    return {items: parseList(html, true), page, hasNext: hasNext(html, page)};
+  },
+  async detail(value) {
+    const path = idOf(value);
+    const url = BASE + path;
+    const html = await this.page(path);
+    const doc = Park.html.parse(html);
+    const title = String(doc.querySelector('meta[property="og:title"]')?.getAttribute('content') || '')
+      .replace(/\s*[-|]\s*[^-|]+$/, '').trim()
+      || Park.html.text(doc.querySelector('h1')).trim();
+    if (!title) throw Park.error('PARSE', '视频页面解析失败');
+    const cover = imageUrl(doc.querySelector('meta[property="og:image"]')?.getAttribute('content')
+      || doc.querySelector('video[poster]')?.getAttribute('poster'), url);
+    const tags = [], seen = new Set();
+    for (const a of doc.querySelectorAll('a[href*="/tags/"], a[href*="/categories/"]')) {
+      const name = Park.html.text(a);
+      if (!name || seen.has(name)) continue;
+      seen.add(name);
+      tags.push({name, keyword: name});
+    }
+    const models = [];
+    for (const a of doc.querySelectorAll('a[href*="/models/"], a[href*="/pornstars/"]')) {
+      const name = Park.html.text(a);
+      if (name && !models.includes(name)) models.push(name);
+    }
+    return {
+      id: path,
+      title,
+      cover,
+      url,
+      description: '',
+      authors: models,
+      tags: tags.length ? [{namespace: 'tags', label: '标签', tags}] : [],
+      chapters: null,
+    };
+  },
+  async videos(value) {
+    const path = idOf(value);
+    const url = BASE + path;
+    const html = await this.page(path);
+    const out = [];
+    for (const row of mediaOf(html)) {
+      let parsed;
+      try {
+        const target = new URL(row.raw, url);
+        if (target.protocol !== 'https:' || target.username || target.password) continue;
+        parsed = Park.url.parse(target.href, url, [target.hostname]);
+      } catch (_) { continue; }
+      if (!parsed) continue;
+      const quality = Number(/\d{3,4}/.exec(row.label)?.[0] || 0);
+      out.push({
+        url: parsed.href,
+        label: quality ? quality + 'P' : (row.label || '原画'),
+        quality: quality || undefined,
+        headers: {Referer: url},
+      });
+    }
+    const byUrl = new Map();
+    for (const row of out) {
+      const existing = byUrl.get(row.url);
+      if (!existing || (!existing.quality && row.quality)) byUrl.set(row.url, row);
+    }
+    const list = [...byUrl.values()].sort((a, b) => (b.quality || 0) - (a.quality || 0));
+    if (!list.length) throw Park.error('UNSUPPORTED', '此视频没有可用的媒体地址');
+    list[0].preferred = true;
+    return list;
+  },
+});
+})();
