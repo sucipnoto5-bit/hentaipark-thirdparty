@@ -16,7 +16,7 @@
 const CONFIG = {
   "key": "sunporno",
   "name": "SunPorno",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "category": "adult",
   "color": "#F57C00",
   "language": "en",
@@ -105,7 +105,12 @@ const pageOf = value => Math.max(1, Math.floor(Number(value) || 1));
 
 function idOf(value) {
   const id = String(value == null ? '' : value);
-  if (!new RegExp(CONFIG.idPattern).test(id)) throw Park.error('NOT_FOUND', '视频编号无效');
+  // 传入的是站内路径；未配置 idPattern 时按通用详情路径校验。
+  if (CONFIG.idPattern) {
+    if (!new RegExp(CONFIG.idPattern).test(id)) throw Park.error('NOT_FOUND', '视频编号无效');
+  } else if (!isDetail(id)) {
+    throw Park.error('NOT_FOUND', '视频编号无效');
+  }
   return id;
 }
 
@@ -123,17 +128,39 @@ function parseDuration(text) {
   return match ? match[0] : undefined;
 }
 
+// 同一站点可能用裸域或 www 子域，两者都算本站。
+const SITE_HOST = new URL(BASE).hostname.replace(/^www\./, '');
+
+function sameSite(url) {
+  const host = url.hostname.replace(/^www\./, '');
+  return url.protocol === 'https:' && host === SITE_HOST;
+}
+
 // KVS 卡片有两种写法：容器包住 a（.th > a.card-image），或 a 自身就是 .item。
 // 两种情况都按「找到 a、再取其内部 img」处理。
+// 详情路径按 CONFIG.detailPath 判断；未配置时接受 KVS 常见形态。
+const FALLBACK_DETAIL = /^\/(?:videos?|video|v)\/\d+\/[^/]+\/?$|^\/v\/[^/]+\/?$/;
+
+function isDetail(pathname) {
+  if (CONFIG.detailPath) return new RegExp(CONFIG.detailPath).test(pathname);
+  return FALLBACK_DETAIL.test(pathname);
+}
+
 function cardOf(link) {
   const href = link.getAttribute('href') || '';
   let url;
   try { url = new URL(href, BASE); } catch (_) { return null; }
-  if (url.origin !== BASE || !new RegExp(CONFIG.detailPath).test(url.pathname)) return null;
+  if (!sameSite(url) || !isDetail(url.pathname)) return null;
   const scope = link.closest('.th, .item, .video-item, article') || link;
   const img = link.querySelector('img') || scope.querySelector('img');
-  const cover = imageUrl(img?.getAttribute('data-original') || img?.getAttribute('data-webp')
-    || img?.getAttribute('src'), url.href);
+  // 封面优先级：懒加载属性 > img src > picture/srcset。
+  // 少数站点的 srcset 指向尺寸不一致的变体，只在没有 img src 时兜底使用。
+  const direct = img?.getAttribute('data-original') || img?.getAttribute('data-webp') || img?.getAttribute('src');
+  const source = link.querySelector('picture source[srcset]') || scope.querySelector('picture source[srcset]');
+  const srcset = String(source?.getAttribute('srcset') || '');
+  // srcset 可能是 "url1 320w, url2 640w"，取最后一个（通常最大）。
+  const srcsetUrl = srcset ? srcset.split(',').map(part => part.trim().split(/\s+/)[0]).filter(Boolean).pop() : '';
+  const cover = imageUrl(direct || srcsetUrl, url.href);
   const title = String(link.getAttribute('title') || img?.getAttribute('alt') || Park.html.text(link)).trim();
   if (!cover || !title) return null;
   const duration = parseDuration(Park.html.text(scope.querySelector('.duration, .time, .video-duration')));
@@ -255,8 +282,16 @@ Park.register({
       .replace(/\s*[-|]\s*[^-|]+$/, '').trim()
       || Park.html.text(doc.querySelector('h1')).trim();
     if (!title) throw Park.error('PARSE', '视频页面解析失败');
-    const cover = imageUrl(doc.querySelector('meta[property="og:image"]')?.getAttribute('content')
+    let cover = imageUrl(doc.querySelector('meta[property="og:image"]')?.getAttribute('content')
       || doc.querySelector('video[poster]')?.getAttribute('poster'), url);
+    // 部分站点的 og:image 是小尺寸占位图（几百字节），此时改用列表里的截图。
+    if (cover) {
+      const page0 = await this.thumbnailOf(path);
+      if (page0) {
+        const size = await this.contentLength(cover);
+        if (size > 0 && size < 2000) cover = page0;
+      }
+    }
     const tags = [], seen = new Set();
     for (const a of doc.querySelectorAll('a[href*="/tags/"], a[href*="/categories/"]')) {
       const name = Park.html.text(a);
@@ -279,6 +314,32 @@ Park.register({
       tags: tags.length ? [{namespace: 'tags', label: '标签', tags}] : [],
       chapters: null,
     };
+  },
+  // 从列表页取该作品的截图地址，用于修正 og:image 占位图的情况。
+  async thumbnailOf(path) {
+    const html = await this.page(CONFIG.feeds[0].path);
+    const doc = Park.html.parse(html);
+    for (const link of doc.querySelectorAll('a[href]')) {
+      let url;
+      try { url = new URL(link.getAttribute('href') || '', BASE); } catch (_) { continue; }
+      if (url.pathname !== path) continue;
+      const scope = link.closest('.th, .item, .video-item, article') || link;
+      const img = link.querySelector('img') || scope.querySelector('img');
+      const direct = img?.getAttribute('data-original') || img?.getAttribute('data-webp') || img?.getAttribute('src');
+      const source = link.querySelector('picture source[srcset]') || scope.querySelector('picture source[srcset]');
+      const srcset = String(source?.getAttribute('srcset') || '');
+      const srcsetUrl = srcset ? srcset.split(',').map(p => p.trim().split(/\s+/)[0]).filter(Boolean).pop() : '';
+      return imageUrl(direct || srcsetUrl, url.href);
+    }
+    return '';
+  },
+  // 读 Content-Length 判断图片是否只是占位图；读不到时返回 0。
+  async contentLength(target) {
+    try {
+      const response = await this.http.get(target, {method: 'HEAD', timeout: 10000});
+      const value = Number(response.headers?.['content-length']);
+      return Number.isFinite(value) ? value : 0;
+    } catch (_) { return 0; }
   },
   async videos(value) {
     const path = idOf(value);

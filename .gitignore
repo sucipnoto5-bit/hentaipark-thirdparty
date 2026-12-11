@@ -9,3 +9,9 @@ test/probe_results.json
 .mimosa/
 .v2c/
 .video_agent/
+test/full_verify_result.json
+test/wp_verify_result.json
+test/wp_keys.txt
+test/wp_keys_all.txt
+test/wp_retry_keys.txt
+test/*.txt

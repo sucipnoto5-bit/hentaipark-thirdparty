@@ -1,0 +1,85 @@
+// 并发全量验证：所有插件同时跑，结果写入 test/full_verify_result.json。
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const official = path.resolve(here, '..', '..', 'Hentai-Park');
+process.env.PARK_RUNTIME_ROOT = official;
+process.env.PARK_SOURCES_ROOT = path.resolve(here, '..', 'assets', 'sources');
+process.env.PARK_TEST_PROXY = process.env.PARK_TEST_PROXY || process.env.HTTPS_PROXY || '';
+
+const { loadSource, probeImage } = await import(path.join(here, 'runner', 'host.mjs'));
+const manifest = JSON.parse(fs.readFileSync(path.join(here, '..', 'assets', 'sources', 'index.json'), 'utf8'));
+
+async function verify(key) {
+  const steps = [];
+  const record = (step, ok, detail) => steps.push({ step, ok, detail });
+  try {
+    const { manifest: m, call } = await loadSource(key + '.js');
+    const page1 = await call('feed', m.defaultFeed, { page: 1, options: {} });
+    record('feed', page1.items.length > 0, `${page1.items.length} 条`);
+    if (!page1.items.length) return { key, ok: false, steps };
+
+    if (page1.hasNext) {
+      const page2 = await call('feed', m.defaultFeed, { page: 2, options: {} });
+      const overlap = page2.items.filter(i => page1.items.some(f => f.id === i.id)).length;
+      const identical = overlap === page2.items.length && overlap === page1.items.length;
+      record('page2', page2.items.length > 0 && !identical, `${page2.items.length} 条 重复=${overlap}`);
+    }
+
+    const first = page1.items[0];
+    const detail = await call('detail', first.id);
+    record('detail', !!detail.title, String(detail.title).slice(0, 30));
+
+    const cover = detail.cover || first.cover;
+    if (cover) {
+      const probe = await probeImage(cover, m.imageHeaders || {});
+      record('cover', probe.status === 200 && /^image\//.test(String(probe.type || '')) && probe.bytes > 1000,
+        `${probe.status} ${probe.type} ${probe.bytes}B`);
+    }
+
+    if (m.capabilities.videos) {
+      const media = await call('videos', first.id, '_');
+      record('videos', Array.isArray(media) && media.length > 0 && !!media[0].url,
+        `${Array.isArray(media) ? media.length : 0} 路`);
+    } else if (m.capabilities.chapter) {
+      const chapter = await call('chapter', first.id, '_');
+      const pages = chapter.pages || [];
+      record('chapter', !!pages[0]?.url, `${pages.length} 页`);
+      let usable = false;
+      for (const page of pages.slice(0, 5)) {
+        if (!page?.url) continue;
+        const probe = await probeImage(page.url, page.headers || m.imageHeaders || {});
+        if (probe.status === 200 && /^image\//.test(String(probe.type || '')) && probe.bytes > 1000) {
+          usable = true;
+          record('page image', true, `${probe.status} ${probe.type} ${probe.bytes}B`);
+          break;
+        }
+      }
+      if (!usable) record('page image', false, '前 5 页均不可用');
+    }
+    return { key, ok: steps.every(s => s.ok), steps };
+  } catch (error) {
+    record('error', false, `${error.code || ''} ${error.message}`.trim().slice(0, 60));
+    return { key, ok: false, steps };
+  }
+}
+
+const keys = manifest.sources.map(s => s.key);
+const results = [];
+let index = 0;
+await Promise.all(Array.from({ length: 8 }, async () => {
+  while (index < keys.length) {
+    const key = keys[index++];
+    results.push(await verify(key));
+  }
+}));
+
+const failed = results.filter(r => !r.ok);
+fs.writeFileSync(path.join(here, 'full_verify_result.json'), JSON.stringify({ results, failed }, null, 1));
+console.log(`站点 ${results.length}，通过 ${results.length - failed.length}，失败 ${failed.length}`);
+for (const row of failed) {
+  const bad = row.steps.filter(s => !s.ok).map(s => `${s.step}:${s.detail}`).join(' | ');
+  console.log('FAIL', row.key, bad.slice(0, 90));
+}
