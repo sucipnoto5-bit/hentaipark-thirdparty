@@ -1,6 +1,9 @@
 # HentaiPark 第三方源
 
-给 [HentaiPark](https://github.com/twobirdsfly/Hentai-Park) 用的第三方站点插件仓库。插件按官方插件协议编写，安装方式和官方源一样：在应用里粘贴一个 HTTPS 地址。
+给 [HentaiPark（twobirdsfly/Hentai-Park）](https://github.com/twobirdsfly/Hentai-Park) 用的第三方站点插件仓库。插件按官方插件协议编写，安装方式和官方源一样：在应用里粘贴一个 HTTPS 地址。
+
+- 官方源内置 101 个站点，本仓库提供另外 246 个，key 零重合，安装后与官方站点并存。
+- 安装地址：`https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/sources/index.json`
 
 ## 支持的站点
 
