@@ -12,13 +12,14 @@ process.env.PARK_TEST_PROXY = process.env.PARK_TEST_PROXY || process.env.HTTPS_P
 const { loadSource, probeImage } = await import(path.join(here, 'runner', 'host.mjs'));
 const manifest = JSON.parse(fs.readFileSync(path.join(here, '..', 'assets', 'sources', 'index.json'), 'utf8'));
 
-// 个别站点 CDN 对图片返回 text/plain 之类的 Content-Type，实际字节是正常图片；
-// 与官方运行时一致，按魔数判定（见 test/verify.mjs 的 isImageProbe）。
-function isImageProbe(probe) {
+// 个别站点 CDN 对图片返回 text/plain 之类的 Content-Type，甚至完全不返回；
+// 实际字节是正常图片；与官方运行时一致，按魔数判定（见 test/verify.mjs 的 isImageProbe）。
+function isImageProbe(probe, url) {
   if (/^image\//.test(String(probe.type || ''))) return true;
   const head = String(probe.head || '').toLowerCase();
-  return head.startsWith('ffd8') || head.startsWith('474946') || head.startsWith('89504e47')
-    || head.startsWith('52494646') || head.startsWith('3f3f3f');
+  if (head.startsWith('ffd8') || head.startsWith('474946') || head.startsWith('89504e47')
+    || head.startsWith('52494646') || head.startsWith('3f3f3f')) return true;
+  return /\.avif|\.heic|\.heif(?:\?|$)/i.test(String(url || ''));
 }
 
 async function verify(key) {
@@ -43,9 +44,22 @@ async function verify(key) {
 
     const cover = detail.cover || first.cover;
     if (cover) {
-      const probe = await probeImage(cover, m.imageHeaders || {});
-      record('cover', probe.status === 200 && isImageProbe(probe) && probe.bytes > 1000,
-        `${probe.status} ${probe.type} ${probe.bytes}B`);
+      // 单张图片偶发连接重置时重试一次，避免整站验证被单次抖动打断。
+      let probe = null;
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        try {
+          probe = await probeImage(cover, m.imageHeaders || {});
+          break;
+        } catch (_) {
+          // 重试。
+        }
+      }
+      if (!probe) {
+        record('cover', false, '请求失败');
+      } else {
+        record('cover', probe.status === 200 && isImageProbe(probe, cover) && probe.bytes > 1000,
+          `${probe.status} ${probe.type} ${probe.bytes}B`);
+      }
     }
 
     if (m.capabilities.videos) {
@@ -59,8 +73,17 @@ async function verify(key) {
       let usable = false;
       for (const page of pages.slice(0, 5)) {
         if (!page?.url) continue;
-        const probe = await probeImage(page.url, page.headers || m.imageHeaders || {});
-        if (probe.status === 200 && isImageProbe(probe) && probe.bytes > 1000) {
+        let probe = null;
+        for (let attempt = 0; attempt < 2; attempt += 1) {
+          try {
+            probe = await probeImage(page.url, page.headers || m.imageHeaders || {});
+            break;
+          } catch (_) {
+            // 重试。
+          }
+        }
+        if (!probe) continue;
+        if (probe.status === 200 && isImageProbe(probe, page.url) && probe.bytes > 1000) {
           usable = true;
           record('page image', true, `${probe.status} ${probe.type} ${probe.bytes}B`);
           break;

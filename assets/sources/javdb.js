@@ -60,15 +60,15 @@ function hasNextOf(doc, page) {
 
 Park.register({
   i18n: {
-    'zh-Hant': {'JAV 数据库样本图集，支持有码与欧美列表、搜索': 'JAV 資料庫樣本圖集，支援有碼與歐美列表、搜尋', '作品编号无效': '作品編號無效', '列表解析失败': '列表解析失敗', '详情解析失败': '詳情解析失敗', '此作品没有可读的样本图': '此作品沒有可讀的樣本圖', '未知列表': '未知列表', '样本图': '樣本圖', '标签': '標籤', '演员': '演員'},
-    'ja': {'JAV 数据库样本图集，支持有码与欧美列表、搜索': 'JAV データベースのサンプル画像集。有籍・欧米リストと検索に対応', '作品编号无效': '作品番号が無効です', '列表解析失败': 'リストの解析に失敗しました', '详情解析失败': '詳細の解析に失敗しました', '此作品没有可读的样本图': 'この作品には閲覧できるサンプル画像がありません', '未知列表': '不明なリストです', '样本图': 'サンプル画像', '标签': 'タグ', '演员': '出演者'},
-    'ko': {'JAV 数据库样本图集，支持有码与欧美列表、搜索': 'JAV 데이터베이스 샘플 이미지 모음. 유록·서양 목록과 검색 지원', '作品编号无效': '작품 번호가 유효하지 않습니다', '列表解析失败': '목록 분석에 실패했습니다', '详情解析失败': '상세 분석에 실패했습니다', '此作品没有可读的样本图': '이 작품에는 볼 수 있는 샘플 이미지가 없습니다', '未知列表': '알 수 없는 목록입니다', '样本图': '샘플 이미지', '标签': '태그', '演员': '배우'},
-    'en': {'JAV 数据库样本图集，支持有码与欧美列表、搜索': 'JAV database sample galleries with censored and western lists, plus search', '作品编号无效': 'Invalid work ID', '列表解析失败': 'Failed to parse the list', '详情解析失败': 'Failed to parse the details', '此作品没有可读的样本图': 'No readable sample images for this work', '未知列表': 'Unknown list', '样本图': 'Samples', '标签': 'Tags', '演员': 'Actors'},
-    'es': {'JAV 数据库样本图集，支持有码与欧美列表、搜索': 'Galerías de muestra de la base de datos JAV con listas censuradas y occidentales, y búsqueda', '作品编号无效': 'ID de obra no válido', '列表解析失败': 'Error al analizar la lista', '详情解析失败': 'Error al analizar los detalles', '此作品没有可读的样本图': 'Esta obra no tiene imágenes de muestra legibles', '未知列表': 'Lista desconocida', '样本图': 'Muestras', '标签': 'Etiquetas', '演员': 'Actores'},
-    'ru': {'JAV 数据库样本图集，支持有码与欧美列表、搜索': 'Галереи образцов базы данных JAV со списками цензурированных и западных, а также поиск', '作品编号无效': 'Недопустимый ID работы', '列表解析失败': 'Не удалось разобрать список', '详情解析失败': 'Не удалось разобрать подробности', '此作品没有可读的样本图': 'У этой работы нет читаемых образцов изображений', '未知列表': 'Неизвестный список', '样本图': 'Образцы', '标签': 'Теги', '演员': 'Актёры'},
-    'ar': {'JAV 数据库样本图集，支持有码与欧美列表、搜索': 'معارض عينات من قاعدة بيانات JAV مع قوائم مراقبة وغربية وبحث', '作品编号无效': 'معرّف العمل غير صالح', '列表解析失败': 'فشل تحليل القائمة', '详情解析失败': 'فشل تحليل التفاصيل', '此作品没有可读的样本图': 'لا توجد صور عينات مقروءة لهذا العمل', '未知列表': 'قائمة غير معروفة', '样本图': 'العينات', '标签': 'الوسوم', '演员': 'الممثلون'},
+    'zh-Hant': {'JAV 数据库样本图集，支持有码与欧美列表、搜索': 'JAV 資料庫樣本圖集，支援有碼與歐美列表、搜尋', '作品编号无效': '作品編號無效', '列表解析失败': '列表解析失敗', '详情解析失败': '詳情解析失敗', '此作品没有可读的样本图': '此作品沒有可讀的樣本圖', '未知列表': '未知列表', '样本图': '樣本圖', '标签': '標籤', '演员': '演員', '该作品需要登录后查看': '該作品需要登入後查看'},
+    'ja': {'JAV 数据库样本图集，支持有码与欧美列表、搜索': 'JAV データベースのサンプル画像集。有籍・欧米リストと検索に対応', '作品编号无效': '作品番号が無効です', '列表解析失败': 'リストの解析に失敗しました', '详情解析失败': '詳細の解析に失敗しました', '此作品没有可读的样本图': 'この作品には閲覧できるサンプル画像がありません', '未知列表': '不明なリストです', '样本图': 'サンプル画像', '标签': 'タグ', '演员': '出演者', '该作品需要登录后查看': 'この作品の閲覧にはログインが必要です'},
+    'ko': {'JAV 数据库样本图集，支持有码与欧美列表、搜索': 'JAV 데이터베이스 샘플 이미지 모음. 유록·서양 목록과 검색 지원', '作品编号无效': '작품 번호가 유효하지 않습니다', '列表解析失败': '목록 분석에 실패했습니다', '详情解析失败': '상세 분석에 실패했습니다', '此作品没有可读的样本图': '이 작품에는 볼 수 있는 샘플 이미지가 없습니다', '未知列表': '알 수 없는 목록입니다', '样本图': '샘플 이미지', '标签': '태그', '演员': '배우', '该作品需要登录后查看': '이 작품을 보려면 로그인이 필요합니다'},
+    'en': {'JAV 数据库样本图集，支持有码与欧美列表、搜索': 'JAV database sample galleries with censored and western lists, plus search', '作品编号无效': 'Invalid work ID', '列表解析失败': 'Failed to parse the list', '详情解析失败': 'Failed to parse the details', '此作品没有可读的样本图': 'No readable sample images for this work', '未知列表': 'Unknown list', '样本图': 'Samples', '标签': 'Tags', '演员': 'Actors', '该作品需要登录后查看': 'Sign in on the site to view this work'},
+    'es': {'JAV 数据库样本图集，支持有码与欧美列表、搜索': 'Galerías de muestra de la base de datos JAV con listas censuradas y occidentales, y búsqueda', '作品编号无效': 'ID de obra no válido', '列表解析失败': 'Error al analizar la lista', '详情解析失败': 'Error al analizar los detalles', '此作品没有可读的样本图': 'Esta obra no tiene imágenes de muestra legibles', '未知列表': 'Lista desconocida', '样本图': 'Muestras', '标签': 'Etiquetas', '演员': 'Actores', '该作品需要登录后查看': 'Inicia sesión en el sitio para ver esta obra'},
+    'ru': {'JAV 数据库样本图集，支持有码与欧美列表、搜索': 'Галереи образцов базы данных JAV со списками цензурированных и западных, а также поиск', '作品编号无效': 'Недопустимый ID работы', '列表解析失败': 'Не удалось разобрать список', '详情解析失败': 'Не удалось разобрать подробности', '此作品没有可读的样本图': 'У этой работы нет читаемых образцов изображений', '未知列表': 'Неизвестный список', '样本图': 'Образцы', '标签': 'Теги', '演员': 'Актёры', '该作品需要登录后查看': 'Для просмотра этой работы нужен вход на сайт'},
+    'ar': {'JAV 数据库样本图集，支持有码与欧美列表、搜索': 'معارض عينات من قاعدة بيانات JAV مع قوائم مراقبة وغربية وبحث', '作品编号无效': 'معرّف العمل غير صالح', '列表解析失败': 'فشل تحليل القائمة', '详情解析失败': 'فشل تحليل التفاصيل', '此作品没有可读的样本图': 'لا توجد صور عينات مقروءة لهذا العمل', '未知列表': 'قائمة غير معروفة', '样本图': 'العينات', '标签': 'الوسوم', '演员': 'الممثلون', '该作品需要登录后查看': 'يتطلب عرض هذا العمل تسجيل الدخول في الموقع'},
   },
-  key: 'javdb', name: 'JavDB', version: '0.0.1', minAppVersion: '0.13.6',
+  key: 'javdb', name: 'JavDB', version: '0.0.2', minAppVersion: '0.13.6',
   type: 'comic', category: 'jav', color: '#E91E63', language: 'zh-Hant',
   description: 'JAV 数据库样本图集，支持有码与欧美列表、搜索',
   homepage: BASE + '/', domains: ['javdb.com'],
@@ -76,8 +76,9 @@ Park.register({
   imageHeaders: {Referer: BASE + '/'},
   idPattern: '^[a-zA-Z0-9]{4,12}$', idExample: 'bKvE0A',
   linkPatterns: ['javdb\\.com/v/([a-zA-Z0-9]{4,12})(?:[/?#]|$)'],
-  defaultFeed: 'latest',
-  feeds: [{key: 'latest', label: '最新'}, {key: 'censored', label: '有码'}, {key: 'western', label: '欧美'}],
+  // 默认用有码列表：无码作品的详情页需要登录，最新列表里混着这类条目。
+  defaultFeed: 'censored',
+  feeds: [{key: 'censored', label: '有码'}, {key: 'latest', label: '最新'}, {key: 'western', label: '欧美'}],
   searchHint: '搜索番号或作品名',
   browseLayout: 'grid',
 
@@ -118,7 +119,12 @@ Park.register({
     const id = idOf(value);
     const doc = await this.page('/v/' + id);
     const title = String(doc.querySelector('.video-detail .current-title')?.textContent || '').trim();
-    if (!title) throw Park.error('PARSE', '详情解析失败');
+    if (!title) {
+      // 部分作品（多为无码）详情页需要登录，原站会返回登入页。
+      const login = doc.querySelector('form[action="/auth/signin"], form[action="/user_sessions"]');
+      if (login) throw Park.error('LOGIN_REQUIRED', '该作品需要登录后查看');
+      throw Park.error('PARSE', '详情解析失败');
+    }
     const cover = imageUrl(doc.querySelector('.video-detail a[href*="covers"] img')?.getAttribute('src')
       || doc.querySelector('.video-detail a[href*="covers"]')?.getAttribute('href'));
     const samples = [];

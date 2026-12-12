@@ -27,12 +27,15 @@ function record(site, step, ok, detail) {
 }
 
 // 个别站点 CDN 对图片返回 text/plain、text/base64.jpg 之类的 Content-Type，
-// 实际字节是正常图片；与官方运行时一致，按魔数（head 十六进制）判定。
-function isImageProbe(probe) {
+// 甚至完全不返回；实际字节是正常图片；与官方运行时一致，按魔数（head 十六进制）判定。
+function isImageProbe(probe, url) {
   if (/^image\//.test(String(probe.type || ''))) return true;
   const head = String(probe.head || '').toLowerCase();
-  return head.startsWith('ffd8') || head.startsWith('474946') || head.startsWith('89504e47')
-    || head.startsWith('52494646') || head.startsWith('3f3f3f');
+  // JPEG / GIF / PNG / WEBP / SVG。
+  if (head.startsWith('ffd8') || head.startsWith('474946') || head.startsWith('89504e47')
+    || head.startsWith('52494646') || head.startsWith('3f3f3f')) return true;
+  // AVIF / HEIC 是 ftyp 容器，头 4 字节只是盒子长度，靠扩展名区分。
+  return /\.avif|\.heic|\.heif(?:\?|$)/i.test(String(url || ''));
 }
 
 for (const key of keys) {
@@ -72,9 +75,22 @@ for (const key of keys) {
 
     const cover = detail.cover || first.cover;
     if (cover) {
-      const probe = await probeImage(cover, manifest.imageHeaders || {});
-      const ok = probe.status === 200 && isImageProbe(probe) && probe.bytes > 1000;
-      record(key, 'cover', ok, `${probe.status} ${probe.type} ${probe.bytes}B`);
+      // 单张图片偶发连接重置时重试一次，避免整站验证被单次抖动打断。
+      let probe = null, lastError = '';
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        try {
+          probe = await probeImage(cover, manifest.imageHeaders || {});
+          break;
+        } catch (error) {
+          lastError = `${error.code || ''} ${error.message || ''}`.trim();
+        }
+      }
+      if (!probe) {
+        record(key, 'cover', false, `请求失败 ${lastError.slice(0, 40)}`);
+      } else {
+        const ok = probe.status === 200 && isImageProbe(probe, cover) && probe.bytes > 1000;
+        record(key, 'cover', ok, `${probe.status} ${probe.type} ${probe.bytes}B`);
+      }
     } else {
       record(key, 'cover', false, '无封面地址');
     }
@@ -93,8 +109,17 @@ for (const key of keys) {
       for (const page of pages.slice(0, 5)) {
         if (!page?.url) continue;
         checked += 1;
-        const probe = await probeImage(page.url, page.headers || manifest.imageHeaders || {});
-        if (probe.status === 200 && isImageProbe(probe) && probe.bytes > 1000) {
+        let probe = null;
+        for (let attempt = 0; attempt < 2; attempt += 1) {
+          try {
+            probe = await probeImage(page.url, page.headers || manifest.imageHeaders || {});
+            break;
+          } catch (_) {
+            // 单张图片连接失败时重试一次。
+          }
+        }
+        if (!probe) continue;
+        if (probe.status === 200 && isImageProbe(probe, page.url) && probe.bytes > 1000) {
           usable = probe;
           break;
         }
