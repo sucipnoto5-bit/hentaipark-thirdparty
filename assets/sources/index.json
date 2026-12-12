@@ -513,16 +513,6 @@
       "description": "成人视频，支持最新与搜索"
     },
     {
-      "key": "calcinhamolhadacom",
-      "name": "Calcinhamolhada",
-      "version": "0.0.1",
-      "minAppVersion": "0.13.6",
-      "type": "comic",
-      "category": "gallery",
-      "file": "calcinhamolhadacom.js",
-      "description": "三次元图集，走官方 REST 接口，支持搜索"
-    },
-    {
       "key": "camstank",
       "name": "Camstank",
       "version": "0.0.1",
@@ -1303,16 +1293,6 @@
       "description": "三次元图集，走官方 REST 接口，支持搜索"
     },
     {
-      "key": "pornwebsiteai",
-      "name": "PornWebsiteAI",
-      "version": "0.0.1",
-      "minAppVersion": "0.13.6",
-      "type": "comic",
-      "category": "gallery",
-      "file": "pornwebsiteai.js",
-      "description": "三次元图集，走官方 REST 接口，支持搜索"
-    },
-    {
       "key": "pornxpert",
       "name": "Pornxpert",
       "version": "0.0.1",
@@ -1490,16 +1470,6 @@
       "type": "comic",
       "category": "gallery",
       "file": "thebestfetishsites.js",
-      "description": "三次元图集，走官方 REST 接口，支持搜索"
-    },
-    {
-      "key": "theboobsblog",
-      "name": "Theboobsblog",
-      "version": "0.0.1",
-      "minAppVersion": "0.13.6",
-      "type": "comic",
-      "category": "gallery",
-      "file": "theboobsblog.js",
       "description": "三次元图集，走官方 REST 接口，支持搜索"
     },
     {
@@ -2373,16 +2343,6 @@
       "description": "三次元图集，走官方 REST 接口，支持搜索"
     },
     {
-      "key": "boobsrealm",
-      "name": "BoobsRealm",
-      "version": "0.0.1",
-      "minAppVersion": "0.13.6",
-      "type": "comic",
-      "category": "gallery",
-      "file": "boobsrealm.js",
-      "description": "三次元图集，走官方 REST 接口，支持搜索"
-    },
-    {
       "key": "pandalovesporn",
       "name": "PandaLovesPorn",
       "version": "0.0.1",
@@ -2461,6 +2421,36 @@
       "category": "gallery",
       "file": "kanonitv.js",
       "description": "三次元图集，走官方 REST 接口，支持搜索"
+    },
+    {
+      "key": "javdb",
+      "name": "JavDB",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "comic",
+      "category": "jav",
+      "file": "javdb.js",
+      "description": "JAV 数据库样本图集，支持有码与欧美列表、搜索"
+    },
+    {
+      "key": "tokyomotion",
+      "name": "Tokyo Motion",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "tokyomotion.js",
+      "description": "日本素人视频，支持最新与搜索"
+    },
+    {
+      "key": "javhdtv",
+      "name": "javhd高清影院",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "jav",
+      "file": "javhdtv.js",
+      "description": "中文字幕 AV 在线站，支持最新与搜索"
     }
   ]
 }
