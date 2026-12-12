@@ -7,7 +7,7 @@
 
 ## 支持的站点
 
-共 245 个站点，按官方分类归组。全部通过真实请求验证：列表、第二页、搜索、详情、封面解码、章节图片或视频媒体。
+共 244 个站点，按官方分类归组。全部通过真实请求验证：列表、第二页、搜索、详情、封面解码、章节图片或视频媒体。
 
 ### 成人视频（adult，96 个）
 
@@ -110,7 +110,7 @@
 | `yesvids` | Yesvids | 最新、搜索、MP4 |
 | `yourporndump` | Yourporndump | 最新、搜索、MP4 |
 
-### 三次元图集（gallery，124 个）
+### 三次元图集（gallery，123 个）
 
 | key | 站点 | 能力 |
 | --- | --- | --- |
@@ -197,7 +197,6 @@
 | `nudeamateurgirls` | Nudeamateurgirls | 最新、搜索、整套原图 |
 | `nudegirlsalert` | NudeGirlsAlert | 最新、搜索、整套原图 |
 | `nudehotbabes` | NudeHotBabes | 最新、搜索、整套原图 |
-| `nudepicshd` | NudePicsHD | 最新、搜索、整套原图 |
 | `nudostar` | NudoStar | 最新、搜索、整套原图 |
 | `onlyteasefan` | OnlyTeaseFan | 最新、搜索、整套原图 |
 | `pandalovesporn` | PandaLovesPorn | 最新、搜索、整套原图 |
@@ -464,7 +463,7 @@ Semrush 全球成人榜（80 个域名）已全部实测，以下站点在 Node 
 
 ### 站点已失效
 
-`pornwebsiteai.com` 的域名已不再解析；`boobsrealm.com` 长时间连接不上；`theboobsblog.com` 的 REST 接口持续返回 429；`calcinhamolhadacom.com.br` 的 REST 接口被 Cloudflare 拦截。这四个站曾接入，验证发现不可用后从清单移除。
+`pornwebsiteai.com` 的域名已不再解析；`nudepicshd.com` 的站点已挂起，首页只显示停用提示；`boobsrealm.com` 长时间连接不上；`theboobsblog.com` 的 REST 接口持续返回 429；`calcinhamolhadacom.com.br` 的 REST 接口被 Cloudflare 拦截。这四个站曾接入，验证发现不可用后从清单移除。
 
 ### 地域限制
 

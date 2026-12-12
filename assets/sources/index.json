@@ -2323,16 +2323,6 @@
       "description": "三次元图集，走官方 REST 接口，支持搜索"
     },
     {
-      "key": "nudepicshd",
-      "name": "NudePicsHD",
-      "version": "0.0.2",
-      "minAppVersion": "0.13.6",
-      "type": "comic",
-      "category": "gallery",
-      "file": "nudepicshd.js",
-      "description": "三次元图集，走官方 REST 接口，支持搜索"
-    },
-    {
       "key": "nudehotbabes",
       "name": "NudeHotBabes",
       "version": "0.0.2",
