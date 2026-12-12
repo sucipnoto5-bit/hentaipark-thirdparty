@@ -13,7 +13,7 @@
 const CONFIG = {
   "key": "thepornlist",
   "name": "ThePornList",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "category": "gallery",
   "color": "#455A64",
   "language": "en",
@@ -91,6 +91,12 @@ const CONFIG = {
 };
 const BASE = CONFIG.base;
 const API = BASE + '/wp-json/wp/v2';
+// 每页条数默认 20，和官方 WordPress 插件一致。
+// 取 WP 上限 100 时单站一次要下载数 MB 到十几 MB，集体搜索时会把出口带宽打满，
+// 其他站点的封面和预览就一直转圈。少数站点上限更低时用 CONFIG.perPage 单独调。
+const PER_PAGE = CONFIG.perPage || 20;
+// 只取渲染作品卡片需要的字段，去掉 author/categories/tags 等无关数据。
+const FIELDS = 'id,title,link,date,excerpt,content';
 const pageOf = value => Math.max(1, Math.floor(Number(value) || 1));
 
 function idOf(value) {
@@ -100,9 +106,11 @@ function idOf(value) {
 }
 
 // 图片来自站点自身或 CDN，只校验公网 HTTPS。
+// 部分站点正文里写的是 http 图片地址，站点本身支持 https，升级后再校验。
 function imageUrl(value, base) {
   try {
     const url = new URL(String(value || '').trim(), base);
+    if (url.protocol === 'http:' && !url.port && !url.username && !url.password) url.protocol = 'https:';
     if (url.protocol !== 'https:' || url.port || url.username || url.password) return '';
     return Park.url.parse(url.href, base, [url.hostname])?.href || '';
   } catch (_) { return ''; }
@@ -119,12 +127,27 @@ function titleOf(post) {
 function imagesOf(post) {
   const content = String(post?.content?.rendered || '');
   const out = [], seen = new Set();
-  for (const match of content.matchAll(/<img[^>]+src="([^"]+)"/g)) {
-    const url = imageUrl(match[1], BASE);
+  // 图片可能写在 src、data-src、data-lazy-src 或 srcset 里，逐个属性检查。
+  const ATTRS = ['src', 'data-src', 'data-lazy-src', 'data-original', 'srcset', 'data-srcset'];
+  for (const match of content.matchAll(/<img\b[^>]*>/gi)) {
+    const tag = match[0];
+    let candidate = '';
+    for (const attr of ATTRS) {
+      const found = new RegExp('\\b' + attr + '="([^"]+)"', 'i').exec(tag);
+      if (!found) continue;
+      const raw = found[1].trim();
+      // srcset 形如 "url1 320w, url2 640w"，取最后一个（通常最大）。
+      const value = attr.includes('srcset')
+        ? raw.split(',').map(part => part.trim().split(/\s+/)[0]).filter(Boolean).pop()
+        : raw;
+      if (value) { candidate = value; break; }
+    }
+    const url = imageUrl(candidate, BASE);
     if (!url || seen.has(url)) continue;
-    // 过滤主题图标、emoji、头像等非内容图。
-    if (/\/(?:emoji|avatar|icon|logo|spinner|blank)\./i.test(url)) continue;
+    // 过滤主题图标、emoji、头像、占位图等非内容图。
+    if (/\/(?:emoji|avatar|icon|logo|spinner|blank|placeholder)\./i.test(url)) continue;
     if (/\/wp-(?:includes|admin)\//i.test(url)) continue;
+    if (/\.svg(?:$|\?)/i.test(url)) continue;
     seen.add(url);
     out.push(url);
   }
@@ -171,19 +194,28 @@ Park.register({
   browseLayout: 'grid',
 
   async api(path, params) {
-    const data = await this.http.json(API + path, {params, timeout: 30000});
+    const data = await this.http.json(API + path, {params, timeout: 20000});
     if (!Array.isArray(data)) throw Park.error('PARSE', '站点返回的数据无效');
     return data;
   },
   async listing(params, page) {
-    const rows = await this.api('/posts', {...params, per_page: 20, page: pageOf(page)});
-    const items = [];
-    for (const post of rows) {
-      const row = itemOf(post);
-      if (row) items.push(row);
+    let current = pageOf(page);
+    // 图集帖在混合内容站点里占比可能很低（整页 20 条无图很常见），
+    // 空页继续往后翻；每页只有约 0.4–2 MB，翻 6 页仍比原来一次取 100 条轻。
+    for (let tries = 0; tries < 6; tries += 1) {
+      const rows = await this.api('/posts', {...params, per_page: PER_PAGE, _fields: FIELDS, page: current});
+      const items = [];
+      for (const post of rows) {
+        const row = itemOf(post);
+        if (row) items.push(row);
+      }
+      const hasNext = rows.length >= PER_PAGE;
+      // 整页帖子都不含图片时继续往后翻，避免列表出现空页。
+      if (items.length || !hasNext) return {items, page: current, hasNext};
+      current += 1;
     }
     // 列表不逐条探测图片，封面缺失由详情页补正。
-    return {items, page: pageOf(page), hasNext: rows.length >= 20};
+    return {items: [], page: current, hasNext: false};
   },
   async feed(key, req) {
     if (key !== 'latest') throw Park.error('CONFIG', '未知列表');
