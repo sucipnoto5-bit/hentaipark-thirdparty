@@ -13,8 +13,12 @@
 const CONFIG = __CONFIG__;
 const BASE = CONFIG.base;
 const API = BASE + '/wp-json/wp/v2';
-// per_page 默认取 WP 上限 100；少数站点上限更低或响应太慢，用 CONFIG.perPage 单独调小。
-const PER_PAGE = CONFIG.perPage || 100;
+// 每页条数默认 20，和官方 WordPress 插件一致。
+// 取 WP 上限 100 时单站一次要下载数 MB 到十几 MB，集体搜索时会把出口带宽打满，
+// 其他站点的封面和预览就一直转圈。少数站点上限更低时用 CONFIG.perPage 单独调。
+const PER_PAGE = CONFIG.perPage || 20;
+// 只取渲染作品卡片需要的字段，去掉 author/categories/tags 等无关数据。
+const FIELDS = 'id,title,link,date,excerpt,content';
 const pageOf = value => Math.max(1, Math.floor(Number(value) || 1));
 
 function idOf(value) {
@@ -112,15 +116,16 @@ Park.register({
   browseLayout: 'grid',
 
   async api(path, params) {
-    const data = await this.http.json(API + path, {params, timeout: 30000});
+    const data = await this.http.json(API + path, {params, timeout: 20000});
     if (!Array.isArray(data)) throw Park.error('PARSE', '站点返回的数据无效');
     return data;
   },
   async listing(params, page) {
     let current = pageOf(page);
-    for (let tries = 0; tries < 3; tries += 1) {
-      // per_page 取 WP 上限 100：图集帖在列表里占比不高，一次多取一些避免空页。
-      const rows = await this.api('/posts', {...params, per_page: PER_PAGE, page: current});
+    // 图集帖在混合内容站点里占比可能很低（整页 20 条无图很常见），
+    // 空页继续往后翻；每页只有约 0.4–2 MB，翻 6 页仍比原来一次取 100 条轻。
+    for (let tries = 0; tries < 6; tries += 1) {
+      const rows = await this.api('/posts', {...params, per_page: PER_PAGE, _fields: FIELDS, page: current});
       const items = [];
       for (const post of rows) {
         const row = itemOf(post);

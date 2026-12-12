@@ -7,9 +7,9 @@
 
 ## 支持的站点
 
-共 246 个站点，按官方分类归组。全部通过真实请求验证：列表、第二页、搜索、详情、封面解码、章节图片或视频媒体。
+共 245 个站点，按官方分类归组。全部通过真实请求验证：列表、第二页、搜索、详情、封面解码、章节图片或视频媒体。
 
-### 成人视频（adult，95 个）
+### 成人视频（adult，96 个）
 
 | key | 站点 | 能力 |
 | --- | --- | --- |
@@ -94,6 +94,7 @@
 | `thematureporn` | Thematureporn | 最新、搜索、MP4 |
 | `thepornarea` | ThePornArea | 最新、搜索、MP4 |
 | `theyarehuge` | TheyAreHuge | 最新、搜索、MP4 |
+| `tokyomotion` | Tokyo Motion | 最新、搜索、双清晰度 MP4 |
 | `tickle` | Tickle | 最新、搜索、MP4 |
 | `trash` | Trash | 最新、搜索、MP4 |
 | `watchporn` | WatchPorn | 最新、搜索、MP4 |
@@ -109,7 +110,7 @@
 | `yesvids` | Yesvids | 最新、搜索、MP4 |
 | `yourporndump` | Yourporndump | 最新、搜索、MP4 |
 
-### 三次元图集（gallery，128 个）
+### 三次元图集（gallery，124 个）
 
 | key | 站点 | 能力 |
 | --- | --- | --- |
@@ -134,11 +135,9 @@
 | `blogbigboobscelebrity` | Blog | 最新、搜索、整套原图 |
 | `bodgirls` | BodGirls | 最新、搜索、整套原图 |
 | `boobieblog` | Boobieblog | 最新、搜索、整套原图 |
-| `boobsrealm` | BoobsRealm | 最新、搜索、整套原图 |
 | `brutalgayvideo` | BrutalGayVideo | 最新、搜索、整套原图 |
 | `brutaljav` | BrutalJav | 最新、搜索、整套原图 |
 | `bugilonly` | Bugilonly | 最新、搜索、整套原图 |
-| `calcinhamolhadacom` | Calcinhamolhada | 最新、搜索、整套原图 |
 | `celebjihad` | Celebjihad | 最新、搜索、整套原图 |
 | `celebritymovieblog` | Celebritymovieblog | 最新、搜索、整套原图 |
 | `coroascaseiras` | CoroasCaseiras | 最新、搜索、整套原图 |
@@ -207,7 +206,6 @@
 | `popwrecked` | Popwrecked | 最新、搜索、整套原图 |
 | `pornfoolery` | Pornfoolery | 最新、搜索、整套原图 |
 | `pornstargold` | PornStarGold | 最新、搜索、整套原图 |
-| `pornwebsiteai` | PornWebsiteAI | 最新、搜索、整套原图 |
 | `quadrinhoseroticos` | Quadrinhoseroticos | 最新、搜索、整套原图 |
 | `reachporn` | ReachPorn | 最新、搜索、整套原图 |
 | `realsexdollpuppen` | Realsexdollpuppen | 最新、搜索、整套原图 |
@@ -224,7 +222,6 @@
 | `telaerotica` | Telaerotica | 最新、搜索、整套原图 |
 | `tesudas` | Tesudas | 最新、搜索、整套原图 |
 | `thebestfetishsites` | Thebestfetishsites | 最新、搜索、整套原图 |
-| `theboobsblog` | Theboobsblog | 最新、搜索、整套原图 |
 | `thenipslip` | Thenipslip | 最新、搜索、整套原图 |
 | `theporncouch` | Theporncouch | 最新、搜索、整套原图 |
 | `thepornguy` | ThePornGuy | 最新、搜索、整套原图 |
@@ -262,10 +259,12 @@
 | `reycomix` | ReyComix | 最新、搜索、整套原图 |
 | `tophentaicomics` | TopHentaiComics | 最新、搜索、整套原图 |
 
-### JAV（jav，1 个）
+### JAV（jav，3 个）
 
 | key | 站点 | 能力 |
 | --- | --- | --- |
+| `javdb` | JavDB | 最新/有码/欧美、搜索、番号样本图集 |
+| `javhdtv` | javhd高清影院 | 最新、搜索、HLS 中文字幕 |
 | `kissjav` | KissJAV | 最新、搜索、MP4 |
 
 ### 录播（recording，5 个）
@@ -308,6 +307,17 @@
 
 两条路线都不需要过 Cloudflare 挑战，这是能稳定验证的前提。
 
+### 请求体量
+
+集体搜索会同时请求所有已安装的站点，单个插件的请求体量直接决定搜索是否卡顿。WordPress 路线按官方插件的取值来：
+
+- 每页 20 条（`per_page=20`），与官方 xiuren、cosplaytele 一致；早期用 100 时单个请求会下载 2～16 MB，六个站点并发就能把出口带宽打满。
+- 只请求 `id,title,link,date,excerpt,content` 六个字段（`_fields`），去掉作者、分类、标签等无关数据。
+- 请求超时 20 秒，卡住的请求早点让位给下一个站点。
+- 图集帖占比低的站点允许向后翻最多 6 页找图集，避免出现空白页。
+
+KVS 路线单次请求只有几十到几百 KB，无需调整。
+
 ## 安装
 
 1. 在应用「我的 → 站点 → 添加站点」里粘贴发布清单地址：
@@ -334,6 +344,8 @@ tools/
   build_kvs_batch.mjs      从 stdin 批量生成 KVS 系插件
   build_wp_sources.mjs     按站点表生成 WordPress 图集插件
   build_wp_batch.mjs       从 stdin 批量生成 WordPress 图集插件
+  regenerate_wp_plugins.mjs  模板改动后按原配置重写所有 WordPress 插件
+  bump_changed_versions.mjs  比对线上清单，给内容有变化的插件提升版本号
   source-templates/kvs.js  KernelVideoSharing 系站点模板（不是可安装插件）
   source-templates/wp-gallery.js  WordPress 图集站点模板（不是可安装插件）
 test/
@@ -449,6 +461,10 @@ Semrush 全球成人榜（80 个域名）已全部实测，以下站点在 Node 
 ### 直链不可访问
 
 `xxxbule.com` 的 CDN（`mjedge.net`）在本机不可达；`upskirt.tv`、`xxxbp.tv` 的 MP4 直链返回 403，需要站点签名或 Cookie。
+
+### 站点已失效
+
+`pornwebsiteai.com` 的域名已不再解析；`boobsrealm.com` 长时间连接不上；`theboobsblog.com` 的 REST 接口持续返回 429；`calcinhamolhadacom.com.br` 的 REST 接口被 Cloudflare 拦截。这四个站曾接入，验证发现不可用后从清单移除。
 
 ### 地域限制
 

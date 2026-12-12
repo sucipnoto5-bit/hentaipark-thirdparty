@@ -12,6 +12,15 @@ process.env.PARK_TEST_PROXY = process.env.PARK_TEST_PROXY || process.env.HTTPS_P
 const { loadSource, probeImage } = await import(path.join(here, 'runner', 'host.mjs'));
 const manifest = JSON.parse(fs.readFileSync(path.join(here, '..', 'assets', 'sources', 'index.json'), 'utf8'));
 
+// 个别站点 CDN 对图片返回 text/plain 之类的 Content-Type，实际字节是正常图片；
+// 与官方运行时一致，按魔数判定（见 test/verify.mjs 的 isImageProbe）。
+function isImageProbe(probe) {
+  if (/^image\//.test(String(probe.type || ''))) return true;
+  const head = String(probe.head || '').toLowerCase();
+  return head.startsWith('ffd8') || head.startsWith('474946') || head.startsWith('89504e47')
+    || head.startsWith('52494646') || head.startsWith('3f3f3f');
+}
+
 async function verify(key) {
   const steps = [];
   const record = (step, ok, detail) => steps.push({ step, ok, detail });
@@ -35,7 +44,7 @@ async function verify(key) {
     const cover = detail.cover || first.cover;
     if (cover) {
       const probe = await probeImage(cover, m.imageHeaders || {});
-      record('cover', probe.status === 200 && /^image\//.test(String(probe.type || '')) && probe.bytes > 1000,
+      record('cover', probe.status === 200 && isImageProbe(probe) && probe.bytes > 1000,
         `${probe.status} ${probe.type} ${probe.bytes}B`);
     }
 
@@ -51,7 +60,7 @@ async function verify(key) {
       for (const page of pages.slice(0, 5)) {
         if (!page?.url) continue;
         const probe = await probeImage(page.url, page.headers || m.imageHeaders || {});
-        if (probe.status === 200 && /^image\//.test(String(probe.type || '')) && probe.bytes > 1000) {
+        if (probe.status === 200 && isImageProbe(probe) && probe.bytes > 1000) {
           usable = true;
           record('page image', true, `${probe.status} ${probe.type} ${probe.bytes}B`);
           break;
@@ -69,7 +78,8 @@ async function verify(key) {
 const keys = manifest.sources.map(s => s.key);
 const results = [];
 let index = 0;
-await Promise.all(Array.from({ length: 8 }, async () => {
+// 8 并发曾被出口节点限流（大批 ECONNRESET/NETWORK，单站复测全过），降到 3。
+await Promise.all(Array.from({ length: 3 }, async () => {
   while (index < keys.length) {
     const key = keys[index++];
     results.push(await verify(key));

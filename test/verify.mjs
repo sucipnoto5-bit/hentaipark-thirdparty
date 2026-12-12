@@ -26,6 +26,15 @@ function record(site, step, ok, detail) {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${site.padEnd(10)} ${step.padEnd(16)} ${detail}`);
 }
 
+// 个别站点 CDN 对图片返回 text/plain、text/base64.jpg 之类的 Content-Type，
+// 实际字节是正常图片；与官方运行时一致，按魔数（head 十六进制）判定。
+function isImageProbe(probe) {
+  if (/^image\//.test(String(probe.type || ''))) return true;
+  const head = String(probe.head || '').toLowerCase();
+  return head.startsWith('ffd8') || head.startsWith('474946') || head.startsWith('89504e47')
+    || head.startsWith('52494646') || head.startsWith('3f3f3f');
+}
+
 for (const key of keys) {
   try {
     const { manifest, call } = await loadSource(key + '.js');
@@ -64,7 +73,7 @@ for (const key of keys) {
     const cover = detail.cover || first.cover;
     if (cover) {
       const probe = await probeImage(cover, manifest.imageHeaders || {});
-      const ok = probe.status === 200 && /^image\//.test(String(probe.type || '')) && probe.bytes > 1000;
+      const ok = probe.status === 200 && isImageProbe(probe) && probe.bytes > 1000;
       record(key, 'cover', ok, `${probe.status} ${probe.type} ${probe.bytes}B`);
     } else {
       record(key, 'cover', false, '无封面地址');
@@ -85,7 +94,7 @@ for (const key of keys) {
         if (!page?.url) continue;
         checked += 1;
         const probe = await probeImage(page.url, page.headers || manifest.imageHeaders || {});
-        if (probe.status === 200 && /^image\//.test(String(probe.type || '')) && probe.bytes > 1000) {
+        if (probe.status === 200 && isImageProbe(probe) && probe.bytes > 1000) {
           usable = probe;
           break;
         }
