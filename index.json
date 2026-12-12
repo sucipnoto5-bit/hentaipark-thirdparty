@@ -10,7 +10,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "巴西成人图集，走官方 REST 接口",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/adultovip.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/adultovip.js",
       "sha256": "45039588686a4e7f60d081754c6edce52c4f16c694b6f12285726650038c053f",
       "apiVersion": 2
     },
@@ -22,7 +22,7 @@
       "type": "video",
       "category": "adult",
       "description": "欧美成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/bemyhole.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/bemyhole.js",
       "sha256": "839a06c7c2aaaa77b5b4be9c825ceb5048f0cdffb8e905b49f7de7d5da8bf15b",
       "apiVersion": 2
     },
@@ -34,7 +34,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "欧美写真图集，走官方 REST 接口",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/bodgirls.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/bodgirls.js",
       "sha256": "3a4a1bfdb31b38a89ecfa195187f4724c298494f3c335bd64e69440582bb9bcb",
       "apiVersion": 2
     },
@@ -46,7 +46,7 @@
       "type": "video",
       "category": "recording",
       "description": "欧美录播视频，支持最新、热门与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/camstreams.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/camstreams.js",
       "sha256": "2f266935b0f4880d395394ccd98821921109cd76aa17fa738a46d3267f17d331",
       "apiVersion": 2
     },
@@ -58,7 +58,7 @@
       "type": "video",
       "category": "recording",
       "description": "直播录播视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/cloudbate.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/cloudbate.js",
       "sha256": "35ecdf5ab089539d36d19256ccf99ed4515a85899f4db17fe23a24c2f27e2cbd",
       "apiVersion": 2
     },
@@ -70,7 +70,7 @@
       "type": "comic",
       "category": "illustration",
       "description": "兽向插画与动图，官方 API，支持标签与分级筛选",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/e621.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/e621.js",
       "sha256": "6f6e122d2698f2ca822deb34e0905b17a7fb27bd5056973cb635c436e0f1aef0",
       "apiVersion": 2
     },
@@ -82,7 +82,7 @@
       "type": "video",
       "category": "adult",
       "description": "女性主导题材成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/femdomvc.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/femdomvc.js",
       "sha256": "1fc2cb22ccf8a205291dd3c380c4c12998437a2529c2f42f9d2038cbdf01a67f",
       "apiVersion": 2
     },
@@ -94,7 +94,7 @@
       "type": "video",
       "category": "adult",
       "description": "欧美成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/hardsexvids.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/hardsexvids.js",
       "sha256": "6ae9782a4fe9ca2d6c54f4256cb875bf3f200c31720945d89aa21d5e8f4d6ce5",
       "apiVersion": 2
     },
@@ -106,7 +106,7 @@
       "type": "comic",
       "category": "doujin",
       "description": "英文本子图集，走官方 REST 接口",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/hentai4free.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/hentai4free.js",
       "sha256": "a6cf1286ec9a7fe2d0b6e29b8db37f7869dec524c8c336feec22fd28ff3714e3",
       "apiVersion": 2
     },
@@ -118,7 +118,7 @@
       "type": "comic",
       "category": "doujin",
       "description": "英文本子与同人志图集，支持分类、搜索与整套原图阅读",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/hentaiera.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/hentaiera.js",
       "sha256": "32e23a9db2eed1baf0fc4ac18c4d71ba8bd62ab54e06676673a497b1efd24dab",
       "apiVersion": 2
     },
@@ -130,7 +130,7 @@
       "type": "video",
       "category": "jav",
       "description": "韩国与日本成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/kissjav.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/kissjav.js",
       "sha256": "c131d81e92dc8bb856b3c7a414b40818988cbed4634e92630dc6619f9d376da3",
       "apiVersion": 2
     },
@@ -142,7 +142,7 @@
       "type": "comic",
       "category": "doujin",
       "description": "欧美与同人漫画，支持分类、搜索与整套原图阅读",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/multporn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/multporn.js",
       "sha256": "6a3a3506f80f3f91dfaf42f34c2d96f653c72ee6315fd4a2d341058c19c1f328",
       "apiVersion": 2
     },
@@ -154,7 +154,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "欧美图集与写真，走官方 REST 接口",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/nudostar.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/nudostar.js",
       "sha256": "10e0c3db56001c12972e47a866d1a0b40e55ee5e6c4d42b83d450872a2b64b5d",
       "apiVersion": 2
     },
@@ -166,7 +166,7 @@
       "type": "video",
       "category": "adult",
       "description": "综合成人视频目录，支持分类、搜索与 HLS 播放",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/pornhat.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/pornhat.js",
       "sha256": "80437d33bfcc86a46f1612477a325c693fd526573350ebf76adc57494cb5a9fb",
       "apiVersion": 2
     },
@@ -178,7 +178,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/punishbang.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/punishbang.js",
       "sha256": "fbc29501bda2be408052934f5b3944b0b342ec578d761c2c07c65dea6046fb34",
       "apiVersion": 2
     },
@@ -190,7 +190,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "欧美图集与评测，走官方 REST 接口",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/reachporn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/reachporn.js",
       "sha256": "86860f4be0e1ae560ae5331a74b27742fac1da7ab9b155617b2ed2a53d5abb45",
       "apiVersion": 2
     },
@@ -202,7 +202,7 @@
       "type": "video",
       "category": "adult",
       "description": "同人题材成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/ruleporn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/ruleporn.js",
       "sha256": "8dd7d8f9cfab4de42d7d91d8a88ab0f41a91b9a41a63b9c1a7d746009a343545",
       "apiVersion": 2
     },
@@ -214,7 +214,7 @@
       "type": "video",
       "category": "adult",
       "description": "跨性别成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/shemale6.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/shemale6.js",
       "sha256": "f73c6b454b0121654c16fce876fb63d7600f1353f301b3680e441a5511b9be75",
       "apiVersion": 2
     },
@@ -226,7 +226,7 @@
       "type": "video",
       "category": "adult",
       "description": "综合成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/sunporno.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/sunporno.js",
       "sha256": "69acdd51676c6b6d73d94b169d8a4162b0d8fc1418c528ba7fdfbbacb7de8092",
       "apiVersion": 2
     },
@@ -238,7 +238,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "欧美图集与站点评测，走官方 REST 接口",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/thepornlist.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/thepornlist.js",
       "sha256": "76ccf1e3d0449d385f37219f076397c255620b9eefcb0206038c950e232431e7",
       "apiVersion": 2
     },
@@ -250,7 +250,7 @@
       "type": "video",
       "category": "adult",
       "description": "欧美巨乳视频，支持最新、热门与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/theyarehuge.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/theyarehuge.js",
       "sha256": "ad1f77cf580ab82c37bc66562f9db3db67fa94fa06c3477fae6598b94d4cadb7",
       "apiVersion": 2
     },
@@ -262,7 +262,7 @@
       "type": "video",
       "category": "adult",
       "description": "综合成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/watchporn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/watchporn.js",
       "sha256": "d28b39325a069fe7c8aae4505b1bb16f8b788aba724819fff601fe61408eb544",
       "apiVersion": 2
     },
@@ -274,7 +274,7 @@
       "type": "video",
       "category": "recording",
       "description": "直播录播视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/xhomealone.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/xhomealone.js",
       "sha256": "690206b36ace37c82484fe0b377211772faae3ee5689d278cb7099d105f66804",
       "apiVersion": 2
     },
@@ -286,7 +286,7 @@
       "type": "video",
       "category": "adult",
       "description": "英国成人视频，支持首页与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/xxbrits.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/xxbrits.js",
       "sha256": "0fdf24b662a2f6177fda0aec349af24d5d06f23620710b9e0f90382899da710e",
       "apiVersion": 2
     },
@@ -298,7 +298,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/30galleries.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/30galleries.js",
       "sha256": "99926fb3df36d219557593be47f413753d5ffef187c878f7badab9aeeb9b09aa",
       "apiVersion": 2
     },
@@ -310,7 +310,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/3movs.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/3movs.js",
       "sha256": "0877905193d94fbf207cd60cfc97ca2f9964b7816e83070c40d72bd6884c610d",
       "apiVersion": 2
     },
@@ -322,7 +322,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/40somethingxxx.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/40somethingxxx.js",
       "sha256": "b0b3453e8c95d62957f60274b929ed9513bcde098038feb1c44085e780e5810f",
       "apiVersion": 2
     },
@@ -334,7 +334,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/adultgamescollector.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/adultgamescollector.js",
       "sha256": "a0a19a0747d7cf4daa8668c9aea2ab587c247efdd5c1a4c2c99648d6a0de92b4",
       "apiVersion": 2
     },
@@ -346,7 +346,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/adultgamesportal.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/adultgamesportal.js",
       "sha256": "dbbf28ccbf3c21999667b8fb3d74d172b527b74737052acd1cc9c217771020bd",
       "apiVersion": 2
     },
@@ -358,7 +358,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/adultvisor.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/adultvisor.js",
       "sha256": "9ee7f814fb3d2c4d2442d9c7e12c24afafd198bbc73bf96a2a1142f81debd769",
       "apiVersion": 2
     },
@@ -370,7 +370,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/ahme.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/ahme.js",
       "sha256": "a595c10b28d8d0cee5efe0f3c53749d94539029ab055edc4e4daf493103aae21",
       "apiVersion": 2
     },
@@ -382,7 +382,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/aigenerationporn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/aigenerationporn.js",
       "sha256": "f5903e7c2fa6fb9cd460bcc9b99f5ac7afd1f1de03e4acc215c862375800356d",
       "apiVersion": 2
     },
@@ -394,7 +394,7 @@
       "type": "comic",
       "category": "doujin",
       "description": "本子图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/aihentai.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/aihentai.js",
       "sha256": "5c0b47a6163f450ad00a8eef6836913e3a7082fd2c35c87c6eaadca5a21ddc17",
       "apiVersion": 2
     },
@@ -406,7 +406,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/aipornratings.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/aipornratings.js",
       "sha256": "40cbf46d7542b72f3adb5409ed280501098de93db8578b8e0eb85c33c5e96286",
       "apiVersion": 2
     },
@@ -418,7 +418,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/allnudecelebs.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/allnudecelebs.js",
       "sha256": "46bab0f0316a47b3e2c45f88f83393bc886a21a4eb6d9b676405d8564d60133c",
       "apiVersion": 2
     },
@@ -430,7 +430,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/arabxn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/arabxn.js",
       "sha256": "4fc794cbd005d7c08fe78141911d146bdb1793f2ee885f74d70902213c2f9235",
       "apiVersion": 2
     },
@@ -442,7 +442,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/asianporn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/asianporn.js",
       "sha256": "de8e8211adbb51d3584dab51299b1d43bb67c900d6651ceabe41ae408a258699",
       "apiVersion": 2
     },
@@ -454,7 +454,7 @@
       "type": "comic",
       "category": "doujin",
       "description": "本子图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/azporncomics.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/azporncomics.js",
       "sha256": "4dc95ed92e585ee6efca10769806b40f12b648185b3ca12e67ad57d67d3c090d",
       "apiVersion": 2
     },
@@ -466,7 +466,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/bangingreviews.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/bangingreviews.js",
       "sha256": "3fe9f0a5189b704db91ad970e1754a330e14002e1b90f9d45608e80da1601e1a",
       "apiVersion": 2
     },
@@ -478,7 +478,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/bdsmmonster.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/bdsmmonster.js",
       "sha256": "597e0073c0824fc8965fd3595cb00f1c71b68ec05bb37c75dfd1c7d1187c8d0b",
       "apiVersion": 2
     },
@@ -490,7 +490,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/bestpaidpornsites.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/bestpaidpornsites.js",
       "sha256": "ae81215be2a9ff5d64ff2a928e34a68de9319da448b3873da441396e29035bb6",
       "apiVersion": 2
     },
@@ -502,7 +502,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/bestpornreviews.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/bestpornreviews.js",
       "sha256": "dbb785b7adf87e1f1061020034380041791899cd7d2112e9aac87e0044081218",
       "apiVersion": 2
     },
@@ -514,7 +514,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/bigassporn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/bigassporn.js",
       "sha256": "a865eb543987f8a7df479c2d1a2b758571027271d5d40280c5f977c492b07c31",
       "apiVersion": 2
     },
@@ -526,7 +526,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/bitchwithdick.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/bitchwithdick.js",
       "sha256": "40606d3217077b54b5023e558aaa4ab90a03cbdbea92610d2200af4bdc0d9c5d",
       "apiVersion": 2
     },
@@ -538,7 +538,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/blackporn24.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/blackporn24.js",
       "sha256": "c1b28123ab70827945eddf304b20b8f6e231373dda3bd52f6eb7e9dd872733bf",
       "apiVersion": 2
     },
@@ -550,7 +550,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/blogbigboobscelebrity.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/blogbigboobscelebrity.js",
       "sha256": "e48a5a6087058e8427caa52da82e07e2f86908301470258bdc39001d7d40dadd",
       "apiVersion": 2
     },
@@ -562,7 +562,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/boobieblog.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/boobieblog.js",
       "sha256": "6685426faf995c4e82d3bb4c8918a4e7b0e845778c6603e80f04e74cdae30498",
       "apiVersion": 2
     },
@@ -574,7 +574,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/bootyexpo.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/bootyexpo.js",
       "sha256": "d081ab5f28ea7ab745d1f589a02f8c5d0f155a1586c173bc190acb86d8512ba0",
       "apiVersion": 2
     },
@@ -586,7 +586,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/brutalgayvideo.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/brutalgayvideo.js",
       "sha256": "b1184b7ee2621d00f1d96aabaa79e1f57c7a2125c35935f3040d2c310e1a0f03",
       "apiVersion": 2
     },
@@ -598,7 +598,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/bugilonly.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/bugilonly.js",
       "sha256": "4750703f821d2927685436f36b619f4e26e247b46d9cd215611590c8b2b2f27d",
       "apiVersion": 2
     },
@@ -610,7 +610,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/bukkake.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/bukkake.js",
       "sha256": "62f5c4563d64b86d1aef75c69f637bdd97ff01590d1e9e930342bad163d1d937",
       "apiVersion": 2
     },
@@ -622,7 +622,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/camstank.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/camstank.js",
       "sha256": "dbb6ee543bbebbd12b310effff20a3a25f08d67965b982a756ae39155fd7dd21",
       "apiVersion": 2
     },
@@ -634,7 +634,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/celebjihad.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/celebjihad.js",
       "sha256": "6c7bcb917b0bfb269d4a8feb518f9d40531440951f2753ade7d17508bc25b25b",
       "apiVersion": 2
     },
@@ -646,7 +646,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/celebritymovieblog.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/celebritymovieblog.js",
       "sha256": "fef721c877be4d8edb60c0e6859c1caef040c0974a4fc44f605562e89ef39eed",
       "apiVersion": 2
     },
@@ -658,7 +658,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/celebsroulette.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/celebsroulette.js",
       "sha256": "060f21f47b544ff503cf13eabbae41bb8ae4bd12c30a0d18e204b89e2cc71066",
       "apiVersion": 2
     },
@@ -670,7 +670,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/cosfuck.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/cosfuck.js",
       "sha256": "050ef084acaf25591b1a8e07b94d2ee26f191a8d11e4cf189cffb52bb2e29ba4",
       "apiVersion": 2
     },
@@ -682,7 +682,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/cuebicbiz.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/cuebicbiz.js",
       "sha256": "7c668acecfdb43a509f18c7849131ef351247520b0189a3630fe0c239ad89435",
       "apiVersion": 2
     },
@@ -694,7 +694,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/cupidescorts.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/cupidescorts.js",
       "sha256": "99ee8562d68ba1b225372a223f64fbfc4a30a80a9bb2259298b55cdb5bbb4f2d",
       "apiVersion": 2
     },
@@ -706,7 +706,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/diaper.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/diaper.js",
       "sha256": "17bfb4bd78817c060eec0d9710a15d1507b50ba9fc5ac8057b531aa3a231e751",
       "apiVersion": 2
     },
@@ -718,7 +718,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/discountonporn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/discountonporn.js",
       "sha256": "a3e95b709ad0b44e5e3948827164c829330e789b32c43cd5a8739b7332a7c9f9",
       "apiVersion": 2
     },
@@ -730,7 +730,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/divasamsterdam.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/divasamsterdam.js",
       "sha256": "eb781cf24a94450002b48fc72cecee74b269f29286ba446c0c572b282202375d",
       "apiVersion": 2
     },
@@ -742,7 +742,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/duckgay.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/duckgay.js",
       "sha256": "25189e70b52c6bff88f8ae07d0c368181e5f8b8d9af3d199b58762e4c01ebfba",
       "apiVersion": 2
     },
@@ -754,7 +754,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/ebony8.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/ebony8.js",
       "sha256": "b0434e48f342104627ae6d2b22136d670b9acf7f2059eb5ec1c5f974413696a8",
       "apiVersion": 2
     },
@@ -766,7 +766,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/epicpornpics.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/epicpornpics.js",
       "sha256": "9467e519d81248fd8cd6044fb717bcb9f8e08f554d5db15015c4b78ca43649a4",
       "apiVersion": 2
     },
@@ -778,7 +778,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/eropornx.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/eropornx.js",
       "sha256": "0aced0fd4893151bfe5f0eb3e176dc07ab8b327d936911684be594cfc4972432",
       "apiVersion": 2
     },
@@ -790,7 +790,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/eroticbeauties.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/eroticbeauties.js",
       "sha256": "aced056d13ab66b2e6025e30c8b7d8cf31ed6175168088dd5f78f56993f361a8",
       "apiVersion": 2
     },
@@ -802,7 +802,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/eroticcomagazine.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/eroticcomagazine.js",
       "sha256": "fec20ca4602f981a6e525a97358f5c5cf285228ca53bdfb67fe89618c20d0278",
       "apiVersion": 2
     },
@@ -814,7 +814,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/exoticethiopia.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/exoticethiopia.js",
       "sha256": "d49b6db0ca773a9ba7fc64b706f3b1e3793298c5efbd31d7663c65e5fdae1b02",
       "apiVersion": 2
     },
@@ -826,7 +826,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/exoticmalawi.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/exoticmalawi.js",
       "sha256": "474211979e80a8c676626cc40d1b8aa4e45a31d110783b74e4e85a459b77db98",
       "apiVersion": 2
     },
@@ -838,7 +838,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/faapy.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/faapy.js",
       "sha256": "6db8cdbd8a787c3897fb1f08ee283771f7d44385ff7aedbfadb3ab7ea0747b7f",
       "apiVersion": 2
     },
@@ -850,7 +850,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/fadadosexo.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/fadadosexo.js",
       "sha256": "7fd5d6f1b903bddc407f2c9dcb821dda844e41a5edff4ffef6ff35dbd7581d03",
       "apiVersion": 2
     },
@@ -862,7 +862,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/fapdungeon.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/fapdungeon.js",
       "sha256": "66ee866efcf8e08236955a2d89b5a66e45266cac6a215fcaa9a93fa4914ac16f",
       "apiVersion": 2
     },
@@ -874,7 +874,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/fapelloleaks.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/fapelloleaks.js",
       "sha256": "8f36fca2a0e20d21aae16bee5db58d6dbc93f5022c0da1606fb39f2c783ec5a0",
       "apiVersion": 2
     },
@@ -886,7 +886,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/faplex.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/faplex.js",
       "sha256": "25da8c9d0a9dd5a968f226d72bd2b6d094aba4e61cd243c03360968bb0e84f82",
       "apiVersion": 2
     },
@@ -898,7 +898,7 @@
       "type": "comic",
       "category": "doujin",
       "description": "本子图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/femdommanga.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/femdommanga.js",
       "sha256": "4d2aeeccfcd5cc5a0199f1c567ba2ea24293696837f72978243be111d4d48cac",
       "apiVersion": 2
     },
@@ -910,7 +910,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/findvrporn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/findvrporn.js",
       "sha256": "27d894d60c61966f9cb026141a5bc0c74b9416ea174518231e4f12d3c87c0366",
       "apiVersion": 2
     },
@@ -922,7 +922,7 @@
       "type": "comic",
       "category": "doujin",
       "description": "本子图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/fsicomics.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/fsicomics.js",
       "sha256": "1fbff20ceb6594fa3fa48d97e1375658baa068da4cdd05a6f3a75f018aab6a41",
       "apiVersion": 2
     },
@@ -934,7 +934,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/gaybf.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/gaybf.js",
       "sha256": "af8fc3c26f052b0d3a9885f502a04bfbfc1f8cfc6f391995f02e7348955e549b",
       "apiVersion": 2
     },
@@ -946,7 +946,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/gaybodyblog.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/gaybodyblog.js",
       "sha256": "494bb590cf6cc6e23452cb8d76c71d7662978343702282269607790b7d594c8e",
       "apiVersion": 2
     },
@@ -958,7 +958,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/gaymalecelebs.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/gaymalecelebs.js",
       "sha256": "ef9d53c4234dff09ec40a359ce4d2d78695a0bf41c80016b04e59c3a949e06cd",
       "apiVersion": 2
     },
@@ -970,7 +970,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/gayteenlove.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/gayteenlove.js",
       "sha256": "b0f996fd5a27ce0a2441362e82fff2723f41ade6849e8800304cdd45d68fe2ae",
       "apiVersion": 2
     },
@@ -982,7 +982,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/gayvids.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/gayvids.js",
       "sha256": "79dd3355229a09d443fefc97ddd5491867fdbbf3cd5375378515e43b3165c10d",
       "apiVersion": 2
     },
@@ -994,7 +994,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/gayxo.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/gayxo.js",
       "sha256": "ace98b81ce9b9d34acd5599b21fc4aed2acb080ccd8f6690d910d7f9bb78cfb9",
       "apiVersion": 2
     },
@@ -1006,7 +1006,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/giantess.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/giantess.js",
       "sha256": "552069f74d3b99120d3adbf989b26fa298f9f93b50a4494cab7a5672e65c3dfc",
       "apiVersion": 2
     },
@@ -1018,7 +1018,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/gioitinhtre.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/gioitinhtre.js",
       "sha256": "de1a954eb2762e8648a367922b9f8cbd135878dd5b65142d339b3d726d8e1ca0",
       "apiVersion": 2
     },
@@ -1030,7 +1030,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/girlsescortamsterdam.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/girlsescortamsterdam.js",
       "sha256": "086919750371eeb4999c9dd0ec9741710edb2c38a0cde47576f7ea18915d5ea9",
       "apiVersion": 2
     },
@@ -1042,7 +1042,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/goddessporn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/goddessporn.js",
       "sha256": "2dbdbf2eeeb4b58ab8ff685e9ec582fb42296a64ee83a976b81b387565ba9978",
       "apiVersion": 2
     },
@@ -1054,7 +1054,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/hardcoreville.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/hardcoreville.js",
       "sha256": "f4d0d0a7d44e370cb1e2f6df5d86678d8cb5abf8fc62dcab2c4d0fe3ff648dd4",
       "apiVersion": 2
     },
@@ -1066,7 +1066,7 @@
       "type": "comic",
       "category": "doujin",
       "description": "本子图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/hentaipornobr.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/hentaipornobr.js",
       "sha256": "e04ccc0a57a572c2808f9499c20a709f59a69aa0761b1f0b554682ba60804205",
       "apiVersion": 2
     },
@@ -1078,7 +1078,7 @@
       "type": "comic",
       "category": "doujin",
       "description": "本子图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/hentairead.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/hentairead.js",
       "sha256": "48cbf1a5e508a0a774783a528b8d3471b74f5a7bb73c1e5d4767c63596106114",
       "apiVersion": 2
     },
@@ -1090,7 +1090,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/hornyfap.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/hornyfap.js",
       "sha256": "c1134f8cc6ea3b3cbb29583804e2f95353180ab07dd0972cbed5de60c9443e30",
       "apiVersion": 2
     },
@@ -1102,7 +1102,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/hotcartoon.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/hotcartoon.js",
       "sha256": "9f4645eb7c9f704a405f761fc00dc6fe974bdbb4a95ca797239a66e5aad2cb70",
       "apiVersion": 2
     },
@@ -1114,7 +1114,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/hypnosis.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/hypnosis.js",
       "sha256": "9836ed7051e20251922c82dab3b9a8bf75873b06358cfad0a8c0cb3b11025e9b",
       "apiVersion": 2
     },
@@ -1126,7 +1126,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/jackandjilladult.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/jackandjilladult.js",
       "sha256": "5a3aabf4cbc65dab5248d21db52ac17969ad777608539f90d7b584fc997deab9",
       "apiVersion": 2
     },
@@ -1138,7 +1138,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/japanwhores.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/japanwhores.js",
       "sha256": "c4d5450b490f794b607020fb2286ea6632bb8ba17db29e77944caca4e4d93516",
       "apiVersion": 2
     },
@@ -1150,7 +1150,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/javplatform.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/javplatform.js",
       "sha256": "ea12f17a66bda7125b1176a37cb1ee686c11b6a3b29e8c54c08e7da2936cb7f6",
       "apiVersion": 2
     },
@@ -1162,7 +1162,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/javprice.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/javprice.js",
       "sha256": "af915e1728270839668ef9f18169d7f1214753ad207f86343fb87571cd388f1f",
       "apiVersion": 2
     },
@@ -1174,7 +1174,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/javsiri.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/javsiri.js",
       "sha256": "adc283fc77bf23488437dbcf374eb180ff1fdd5593edf08e41641b3c9fe23964",
       "apiVersion": 2
     },
@@ -1186,7 +1186,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/kissjavcom.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/kissjavcom.js",
       "sha256": "a8509967995d6829350b37cc326898ded884a8c2cd85d0a483a5f455038d8f12",
       "apiVersion": 2
     },
@@ -1198,7 +1198,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/lesbian8.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/lesbian8.js",
       "sha256": "af78c41b80467a8516abf29d584b59b1e8df3cfe1098a93ec8092b5482a6bed2",
       "apiVersion": 2
     },
@@ -1210,7 +1210,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/lipovonche.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/lipovonche.js",
       "sha256": "c4780faa891ec18c5a3595c4e8e9b946940f811db92f45f281d40f36c8171f6e",
       "apiVersion": 2
     },
@@ -1222,7 +1222,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/mencelebrities.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/mencelebrities.js",
       "sha256": "654f3a9e5851b82d156312ea9d172de1ac0d4bce351df785ab177ca11c364a6c",
       "apiVersion": 2
     },
@@ -1234,7 +1234,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/meusexogay.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/meusexogay.js",
       "sha256": "18e5dd1914701a8def1825bde0d8c73aac25b307e8429caa8447e6619a0831a8",
       "apiVersion": 2
     },
@@ -1246,7 +1246,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/mistressadvisor.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/mistressadvisor.js",
       "sha256": "c63b5e00c8323477dc86753ed8d88141a006658d9ecb9437e8c60d6db1079eef",
       "apiVersion": 2
     },
@@ -1258,7 +1258,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/modporn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/modporn.js",
       "sha256": "47280621c2a481e5c465040a499ffd8ca5406f8a425412a55ce19115b8a7dc24",
       "apiVersion": 2
     },
@@ -1270,7 +1270,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/momslust.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/momslust.js",
       "sha256": "04de0ef725dd29b9fc3ad70dc7512e6eb55de46eddf9e79f2f4c2e461ee54210",
       "apiVersion": 2
     },
@@ -1282,7 +1282,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/mradultaffiliate.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/mradultaffiliate.js",
       "sha256": "97b3a5496b8e35982eee66714f46826a1356008243f54d4a5cfd62d9253dfd20",
       "apiVersion": 2
     },
@@ -1294,7 +1294,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/mult34.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/mult34.js",
       "sha256": "2f2311a6bc0c95efa55676bba7348a9be1da437ae90721127c88ccff668c3dec",
       "apiVersion": 2
     },
@@ -1306,7 +1306,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/munichescorts.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/munichescorts.js",
       "sha256": "ab8d0a31599df8871ac4c00d6e204e6998e6a9ea7beec7312dff4b8533fc5be4",
       "apiVersion": 2
     },
@@ -1318,7 +1318,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/mybigtitsbabes.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/mybigtitsbabes.js",
       "sha256": "65b85a2fea350a95f9fa37f8708ac49107f7f02e11173d339e573a4519030b99",
       "apiVersion": 2
     },
@@ -1330,7 +1330,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/myhotcomix.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/myhotcomix.js",
       "sha256": "c04eb8b31e8211fe85287881585e6f3b0a80e1a5038b80246d2f2007ff795832",
       "apiVersion": 2
     },
@@ -1342,7 +1342,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/mypornadviser.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/mypornadviser.js",
       "sha256": "a5fc2df6fd2d8c9f238b96d09685dcd9dd0bf1a8bc4accbe9c8bc0c8580ff61b",
       "apiVersion": 2
     },
@@ -1354,7 +1354,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/myporntape.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/myporntape.js",
       "sha256": "88b2c9b6c6ec18666ee34dcca5e54600670ae692f3b954c467f5e20228ea7827",
       "apiVersion": 2
     },
@@ -1366,7 +1366,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/mzansipornvideos.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/mzansipornvideos.js",
       "sha256": "1ab445ab11d1cc5e6cfb085ac843140279a9791afa350d83e364b86dcef880d3",
       "apiVersion": 2
     },
@@ -1378,7 +1378,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/nakedgfs.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/nakedgfs.js",
       "sha256": "e6d32dfffff5c9bfa8c074cd9781a50cd4e8b32bc43c21b3931f1986c02d9a68",
       "apiVersion": 2
     },
@@ -1390,7 +1390,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/notfans.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/notfans.js",
       "sha256": "e8888ff6ee36be7bc7d91f76644a8ca71d7e5633549b26c0fac6677fe0198e03",
       "apiVersion": 2
     },
@@ -1402,7 +1402,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/nsfwchatbots.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/nsfwchatbots.js",
       "sha256": "32e2407fe7c0671152438c9a199f523ce6554cb2e37d8c393a85f6939abe0a46",
       "apiVersion": 2
     },
@@ -1414,7 +1414,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/nubilefilms.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/nubilefilms.js",
       "sha256": "29256b8675774927b0476b1c562b7f221600a1fb8224e271ef575e8bb9969368",
       "apiVersion": 2
     },
@@ -1426,7 +1426,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/nuddess.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/nuddess.js",
       "sha256": "3c0a31b53f306a9b38e5257eddc9c06f8aa0361bd678904f3c9819baf6cb2573",
       "apiVersion": 2
     },
@@ -1438,7 +1438,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/nudeamateurgirls.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/nudeamateurgirls.js",
       "sha256": "42c3f03edc7764c33f9bf8bb0b59989d46d250826b2c030b36e64bcb6196cc16",
       "apiVersion": 2
     },
@@ -1450,7 +1450,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/nudecelebgifs.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/nudecelebgifs.js",
       "sha256": "c74a93d193086e766f8e00a9c3bcfaab89c82970f5a1d7decb6154275d19a51b",
       "apiVersion": 2
     },
@@ -1462,7 +1462,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/papoquente.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/papoquente.js",
       "sha256": "4458f52b73c9dab1b4e90388debae52f5bdd8bd39b137e9cf1032e29f90a14c3",
       "apiVersion": 2
     },
@@ -1474,7 +1474,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/pervertslut.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/pervertslut.js",
       "sha256": "0a47b640f8cb77b8c3081d9fe7ac9b8820a5be0efd26088b1b74addd370e0a19",
       "apiVersion": 2
     },
@@ -1486,7 +1486,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/popwrecked.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/popwrecked.js",
       "sha256": "beca8615e803dae86bdc4c6fda47e5ebde8f9867fc9951e0fa51af57f9231fe7",
       "apiVersion": 2
     },
@@ -1498,7 +1498,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/porn2all.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/porn2all.js",
       "sha256": "59b68efc512d6c4da92e0fad83a255528b31f4909d2c65f90440ebfa3f869f7f",
       "apiVersion": 2
     },
@@ -1510,7 +1510,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/porn4fans.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/porn4fans.js",
       "sha256": "9228b2a4ec6a362659cbc2f8dc6d68313bba19202fb184346d9e0f8605dca1f7",
       "apiVersion": 2
     },
@@ -1522,7 +1522,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/pornbado.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/pornbado.js",
       "sha256": "df33f489b8e75daf8d2e76ae9fbe58dc69ffec47c5aa0eed7d621010ad9004c2",
       "apiVersion": 2
     },
@@ -1534,7 +1534,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/porneff.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/porneff.js",
       "sha256": "49abe6f0f2df4253564b0a53c14ac0a36de49595768824be83153398f84b3448",
       "apiVersion": 2
     },
@@ -1546,7 +1546,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/pornfoolery.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/pornfoolery.js",
       "sha256": "baee40597a35c413f91d7febe0a8123199491d73a59b748a4157419a39303548",
       "apiVersion": 2
     },
@@ -1558,7 +1558,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/pornxpert.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/pornxpert.js",
       "sha256": "f2734034d0fbd0fe4ff0d391851901b8c2cb4dd2fade82303041116c569ebf58",
       "apiVersion": 2
     },
@@ -1570,7 +1570,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/preggo.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/preggo.js",
       "sha256": "aeaeb7d9c688d8086ec232305684f43fedaa3ba75287708b07c1c1b6ab5c6291",
       "apiVersion": 2
     },
@@ -1582,7 +1582,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/quadrinhoseroticos.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/quadrinhoseroticos.js",
       "sha256": "d3eb6e103a01069970194e61b8a87467184102151f02467edfdcc84b0a3da076",
       "apiVersion": 2
     },
@@ -1594,7 +1594,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/realdeepfakes.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/realdeepfakes.js",
       "sha256": "77331d040fce4e880972ff71f0afb739f6fd5255bf70084a04e9d6709a16d429",
       "apiVersion": 2
     },
@@ -1606,7 +1606,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/realsexdollpuppen.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/realsexdollpuppen.js",
       "sha256": "c2d8441071c2e06f644b8fe8d9af6abc20d80d263c406ae81b8935a65ecd6126",
       "apiVersion": 2
     },
@@ -1618,7 +1618,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/rummp.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/rummp.js",
       "sha256": "038ede17dede36e5137680fd049c03b804a9fb8813beae4b370e756ee1df521c",
       "apiVersion": 2
     },
@@ -1630,7 +1630,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/russiasexygirls.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/russiasexygirls.js",
       "sha256": "3bb569651f61c4cd29e90b366b62e1cc494f8fd27a4ac24574f5a9330f2bc784",
       "apiVersion": 2
     },
@@ -1642,7 +1642,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/scandalplanet.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/scandalplanet.js",
       "sha256": "949128e0f16ed96dfdb02a320bd5f68fb58c07b44cc52094fefb6a9db18e0d0d",
       "apiVersion": 2
     },
@@ -1654,7 +1654,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/sexnyk.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/sexnyk.js",
       "sha256": "5c1fba5ca7c915606714e8191daf801117989024d6f222a5b32e7f6c7a033b9b",
       "apiVersion": 2
     },
@@ -1666,7 +1666,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/sexualai.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/sexualai.js",
       "sha256": "ccbb7b90c96752424e0ee81cf224e723a4885db8ee2401c5c4ad8c207b8e653b",
       "apiVersion": 2
     },
@@ -1678,7 +1678,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/sexymalena.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/sexymalena.js",
       "sha256": "dde85f6a0d01679b13456477bcec5228b9978085f1f0ef503300460508811ba2",
       "apiVersion": 2
     },
@@ -1690,7 +1690,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/spanked.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/spanked.js",
       "sha256": "b985230e15bfe333a3cb4a254fdc215135513817f6add91c9063790c29e6b89a",
       "apiVersion": 2
     },
@@ -1702,7 +1702,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/sukabugil.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/sukabugil.js",
       "sha256": "ead024f6085dc7cfb2d901d44ab9e3b9f5f336a9a96da6afa741b882da17cc8f",
       "apiVersion": 2
     },
@@ -1714,7 +1714,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/tabloidnation.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/tabloidnation.js",
       "sha256": "3b68d023c6d5d2c84b6f12a11160255e3def37134f021472d949fcd2614b8edf",
       "apiVersion": 2
     },
@@ -1726,7 +1726,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/teenager365.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/teenager365.js",
       "sha256": "dc9aea4cefaf4294927948a86a9e1c3498c2db203317e56bc9b464afd3e01e5e",
       "apiVersion": 2
     },
@@ -1738,7 +1738,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/telaerotica.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/telaerotica.js",
       "sha256": "f8ceb6f726c4da6029e6565681a8e65ac6f2b3482cf24cc0d631672f8a7d99fe",
       "apiVersion": 2
     },
@@ -1750,7 +1750,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/tesudas.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/tesudas.js",
       "sha256": "e5ec9c26f01d749612c62c945cb1de140f44add43632e6d9468b57fc7bb6aca8",
       "apiVersion": 2
     },
@@ -1762,7 +1762,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/thebestfetishsites.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/thebestfetishsites.js",
       "sha256": "63ccc49699abe74a07d1002fc1c64af5859edebce3e594d3df4ba9e41a13cd1e",
       "apiVersion": 2
     },
@@ -1774,7 +1774,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/thematureporn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/thematureporn.js",
       "sha256": "3001a6b803afc17914bf68a1f82bb0dd3f4166aa7884e1258b3ad67fe181a643",
       "apiVersion": 2
     },
@@ -1786,7 +1786,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/thenipslip.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/thenipslip.js",
       "sha256": "38fc798f67f5e613b50acb825b1c37d5923af2bfffa966fcadef0868b2763c71",
       "apiVersion": 2
     },
@@ -1798,7 +1798,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/theporncouch.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/theporncouch.js",
       "sha256": "34489577765ef603b8b1a92f316189004a5f1e63688e63d2c3acfc07dbd55926",
       "apiVersion": 2
     },
@@ -1810,7 +1810,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/tickle.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/tickle.js",
       "sha256": "9a3d8d20df081f50179a7db0b389fc4cf0d5f8376ea0a3481cbb93d79ecd1404",
       "apiVersion": 2
     },
@@ -1822,7 +1822,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/tiedfeetguy.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/tiedfeetguy.js",
       "sha256": "3c551657d2a8fcf4436a3cb57fc8bc490728bff42d110320984a07bab4735176",
       "apiVersion": 2
     },
@@ -1834,7 +1834,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/topaigirlfriend.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/topaigirlfriend.js",
       "sha256": "158a39276403a265552c91580e9a8c0f4a51fd1d9759bf3a7ad4aea88cf4be4e",
       "apiVersion": 2
     },
@@ -1846,7 +1846,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/trash.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/trash.js",
       "sha256": "428761dabef0883fb82a3d598a7096412693cf72f58fb3a0683f2fe396ac5998",
       "apiVersion": 2
     },
@@ -1858,7 +1858,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/voyeurhub.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/voyeurhub.js",
       "sha256": "8f0bb3ca45cb59219098f76e082253903d82a073cc63d387d43541a624161bdb",
       "apiVersion": 2
     },
@@ -1870,7 +1870,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/whoreshub.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/whoreshub.js",
       "sha256": "fce0dbae51718a00dbf1d1fa7c7a68f69a4c094ee6eabc20c4ba96a8548a8e4c",
       "apiVersion": 2
     },
@@ -1882,7 +1882,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/wifefuckpics.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/wifefuckpics.js",
       "sha256": "220bb59a0de9d5e491fd3fd9009880c19e0317742d680fa2741e29b7c6f34496",
       "apiVersion": 2
     },
@@ -1894,7 +1894,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/xartfan.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/xartfan.js",
       "sha256": "f74d56356a3d44cf095e86c7fcd7f4660f208bd8c6e0fd0b805979ed6e6d3afa",
       "apiVersion": 2
     },
@@ -1906,7 +1906,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/xbondage.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/xbondage.js",
       "sha256": "45eeeb009673c0d578df8e0ea800431490d925b613d75b21cb0c6750a53d4b56",
       "apiVersion": 2
     },
@@ -1918,7 +1918,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/xfights.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/xfights.js",
       "sha256": "00cc358919b3c7f42980d9118bf55a383ddcc857858f8ff2ce46ce44f519ee13",
       "apiVersion": 2
     },
@@ -1930,7 +1930,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/xozilla.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/xozilla.js",
       "sha256": "414d37311dbb7140249f0a7d5ec277ab266c06e0f0cdc903b71998605a0fcfd4",
       "apiVersion": 2
     },
@@ -1942,7 +1942,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/xstream.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/xstream.js",
       "sha256": "60994150cfd8606113e8c96dc4507c9ac1c010d7b4ab683def275ea2d98465d4",
       "apiVersion": 2
     },
@@ -1954,7 +1954,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/xxthots.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/xxthots.js",
       "sha256": "75d4401a762451b0ca6fa3962da043698e2da84cca4f6dd62c69ac39a301361d",
       "apiVersion": 2
     },
@@ -1966,7 +1966,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/yespornvip.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/yespornvip.js",
       "sha256": "0e5b50986811c125d31acb51071abcd1c6e5586f3cfcc01271a2df8949386e2c",
       "apiVersion": 2
     },
@@ -1978,7 +1978,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/yesvids.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/yesvids.js",
       "sha256": "498cea834af74c56199eef5e59412f5f8a6b336a0c5489a209c75d733d8f157b",
       "apiVersion": 2
     },
@@ -1990,7 +1990,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/yourporndump.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/yourporndump.js",
       "sha256": "845957f99bb3f9eda6fd0f2923ab64eb78cdd672d218db357951516a2edcd08a",
       "apiVersion": 2
     },
@@ -2002,7 +2002,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/allmatureporn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/allmatureporn.js",
       "sha256": "a3c0666b0c1c8a6f7964af8dfa5c2f8eb4b36b6cefb8c1c3863f43f7d109f36a",
       "apiVersion": 2
     },
@@ -2014,7 +2014,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/analegg.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/analegg.js",
       "sha256": "d554727ed74fe8ab98b5f9fd0f5ae2e0e2f240b10f99e75bd4497160043b9ef6",
       "apiVersion": 2
     },
@@ -2026,7 +2026,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/blowjobspro.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/blowjobspro.js",
       "sha256": "ddfbcc5048cfe06aec19124e3d75d00cccfe0408319b1b0dbc6b312d84f7f0e8",
       "apiVersion": 2
     },
@@ -2038,7 +2038,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/javbangers.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/javbangers.js",
       "sha256": "7d71f0352c9110a78c724268ec4c7bc3b3ca3ca8a4c435fc372df4e7a75b1f45",
       "apiVersion": 2
     },
@@ -2050,7 +2050,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/lesbianporn8.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/lesbianporn8.js",
       "sha256": "11c3ee98cb0f14c67293b55d8be7a058535f18c256c7c1be5b8da04ab7e24b4f",
       "apiVersion": 2
     },
@@ -2062,7 +2062,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/milfporn8.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/milfporn8.js",
       "sha256": "8a0b2a7b0fc54e4b20b5e5a5e081178dec547954666120c2456b934da9dd720c",
       "apiVersion": 2
     },
@@ -2074,7 +2074,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/pornbrits.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/pornbrits.js",
       "sha256": "dafa412f7784959f8c473e5c963b6ce8addb688aa8ae31cc263269a46b29f1fd",
       "apiVersion": 2
     },
@@ -2086,7 +2086,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/pornekip.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/pornekip.js",
       "sha256": "a87510ad38c755e0a3a124787762b884d94750c2d6b9c4fd20c48124014f4529",
       "apiVersion": 2
     },
@@ -2098,7 +2098,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/shareanynudes.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/shareanynudes.js",
       "sha256": "33c989fa297b5e006e6702b48900e63ee2b2b72a2055d459d9aa85311f185efc",
       "apiVersion": 2
     },
@@ -2110,7 +2110,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/teenporn24.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/teenporn24.js",
       "sha256": "f4152597cd308998d5d7abf67a2036763b2f619dcdaa294eded51c4669d80e99",
       "apiVersion": 2
     },
@@ -2122,7 +2122,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/xshemaletv.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/xshemaletv.js",
       "sha256": "4ccfb4c7b9d6ae760711047e88685e764a17e5308c89ba534d327d8e871df9af",
       "apiVersion": 2
     },
@@ -2134,7 +2134,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/nudegirlsalert.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/nudegirlsalert.js",
       "sha256": "edcf1be7f81b78577a6afd61635929c3eac7bb65260f81556a8ebd96a0454fab",
       "apiVersion": 2
     },
@@ -2146,7 +2146,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/1boyz.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/1boyz.js",
       "sha256": "88441f0c3a5476a4fa789c34ee06411e4243d0fc5863c50a5ce7f95c1fde3893",
       "apiVersion": 2
     },
@@ -2158,7 +2158,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/bigtitstokyo.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/bigtitstokyo.js",
       "sha256": "d9217c2cfdb2e480977355c50ba7cd2a76b1f66f9c62d25bc285d3a789ddc6c5",
       "apiVersion": 2
     },
@@ -2170,7 +2170,7 @@
       "type": "video",
       "category": "recording",
       "description": "录播，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/camwhores.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/camwhores.js",
       "sha256": "e955f51a3183062329d1d007c6bbdfdaea41751e18e6bc01d1649f7132e073f3",
       "apiVersion": 2
     },
@@ -2182,7 +2182,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/cockspy.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/cockspy.js",
       "sha256": "2cdd8f9e92d6433bb1a8322dbfcd2cc6a49c43d3cab502e5c7729f170816f928",
       "apiVersion": 2
     },
@@ -2194,7 +2194,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/darkway.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/darkway.js",
       "sha256": "6629c512eff646711ff8bb07446154d8f938c2dd92323444cc305063333fedab",
       "apiVersion": 2
     },
@@ -2206,7 +2206,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/fapgoat.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/fapgoat.js",
       "sha256": "dfa1fa22df841a49c5e3560930f8b6f70f6d993095e5fca9ecf1580d86442a7e",
       "apiVersion": 2
     },
@@ -2218,7 +2218,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/freeporn8.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/freeporn8.js",
       "sha256": "183bd1b2fc4601857ae17358279beb2ba972d89a25cf2a1c3d4ada8e6f2ee3c7",
       "apiVersion": 2
     },
@@ -2230,7 +2230,7 @@
       "type": "video",
       "category": "recording",
       "description": "录播，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/gay4cam.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/gay4cam.js",
       "sha256": "5bf2afbbaee055ba50f117e653b1aeabdc3cb52bcc1d4d3416cc94f9d97aba50",
       "apiVersion": 2
     },
@@ -2242,7 +2242,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/gayhub.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/gayhub.js",
       "sha256": "02fe0173fc6afc7ae59db5c6b47ff1aa41b55c5851ccc919921e1c6c363e58d2",
       "apiVersion": 2
     },
@@ -2254,7 +2254,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/hentaimoon.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/hentaimoon.js",
       "sha256": "7f0a5ca8c7ebcf4976e23dc332bd50ae6d29cb35c7338a6c6bf25e3707e9984d",
       "apiVersion": 2
     },
@@ -2266,7 +2266,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/hornysharks.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/hornysharks.js",
       "sha256": "07db7cbbc4e5e1efb7a477ab13713636e4bc6595329f976b9ee8cd81050a0022",
       "apiVersion": 2
     },
@@ -2278,7 +2278,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/justporn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/justporn.js",
       "sha256": "d24069d70a4a5c1d91cc2ac191bd90d8de1f861cbfc2b456ac166303ae6cd66d",
       "apiVersion": 2
     },
@@ -2290,7 +2290,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/milkgay.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/milkgay.js",
       "sha256": "761eb091d301a581c27c8b66b24f065ff0add24801458e15d64b1eb8515692ab",
       "apiVersion": 2
     },
@@ -2302,7 +2302,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/porno24.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/porno24.js",
       "sha256": "8342f5c7e2b89cfc2561ef9d6654186640817dfe7d979910c6d3b1c874e4cdd9",
       "apiVersion": 2
     },
@@ -2314,7 +2314,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/rudeguyz.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/rudeguyz.js",
       "sha256": "94f461dc2554f0697d7f2701015e1a9595da1bb34c060dd3d8f3db0cb30982bf",
       "apiVersion": 2
     },
@@ -2326,7 +2326,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/stouteschatten.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/stouteschatten.js",
       "sha256": "4b98c2a2633d697eb5585a35e832918bc2619261f96f38aff92c47b201a1d265",
       "apiVersion": 2
     },
@@ -2338,7 +2338,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/taboopornto.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/taboopornto.js",
       "sha256": "c5bc873fd75d2f8634716c8282a8de80a7c0c73b61697c6b5242479d041895f2",
       "apiVersion": 2
     },
@@ -2350,7 +2350,7 @@
       "type": "video",
       "category": "adult",
       "description": "成人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/thepornarea.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/thepornarea.js",
       "sha256": "19c7786019555b35339667046b025a624924d0907e3b6ce45f3a765c7d789b1f",
       "apiVersion": 2
     },
@@ -2362,7 +2362,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/pornstargold.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/pornstargold.js",
       "sha256": "51c4dec3f945d02fe340b188795d33e872a89013f495dd7fa8624c59fb86e33e",
       "apiVersion": 2
     },
@@ -2374,7 +2374,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/thepornguy.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/thepornguy.js",
       "sha256": "45dd831ac4976865be286234c161f8b1b82abacc18fc28f1c14de6ba1f0c3bf2",
       "apiVersion": 2
     },
@@ -2386,7 +2386,7 @@
       "type": "comic",
       "category": "doujin",
       "description": "本子图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/comixsites.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/comixsites.js",
       "sha256": "17ff49448b127094ff45d7344370a4092717ca89a345d4398aa24c66e86ddf28",
       "apiVersion": 2
     },
@@ -2398,7 +2398,7 @@
       "type": "comic",
       "category": "doujin",
       "description": "本子图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/hentaii.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/hentaii.js",
       "sha256": "c3a04d7afbf0a421db1ef9fd33274623e694af20af42e01e816eb335b0e6a319",
       "apiVersion": 2
     },
@@ -2410,7 +2410,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/passionhdfan.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/passionhdfan.js",
       "sha256": "e50832c7f3b0c76228a90ccb2c70ee6eb0ed8d9ee0aceb9950b61264389a4789",
       "apiVersion": 2
     },
@@ -2422,7 +2422,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/xxxbios.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/xxxbios.js",
       "sha256": "469142dd412520618392db18d6565b9eb80b7ec39f42cf05fc259714f64ea4db",
       "apiVersion": 2
     },
@@ -2434,7 +2434,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/interracialfuckfan.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/interracialfuckfan.js",
       "sha256": "b0be5d68d1dd9c268ac3795aba02a417225f63ac1bfc7595d55b012bf84f6467",
       "apiVersion": 2
     },
@@ -2446,7 +2446,7 @@
       "type": "comic",
       "category": "doujin",
       "description": "本子图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/hentaihousext.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/hentaihousext.js",
       "sha256": "9aa1b6a99213d6789cf431853a7bada0e5919203e3bb063a8fc9dcf315790354",
       "apiVersion": 2
     },
@@ -2458,7 +2458,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/bananasfamosas.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/bananasfamosas.js",
       "sha256": "57d5a0ef5cd141a7e6974d6f64ddaea755095db35ae0395f158abd452c3d1177",
       "apiVersion": 2
     },
@@ -2470,7 +2470,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/nastiestpornstars.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/nastiestpornstars.js",
       "sha256": "fcc5fef4483a75f0d59a85d1c70d72c36dce7ddb6aea32a8e32ebad8a96f5e22",
       "apiVersion": 2
     },
@@ -2482,7 +2482,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/usasexygirls.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/usasexygirls.js",
       "sha256": "19dd887eb0b126801405d868802aa374c2e8e1881ed284b9eb98669d37daee91",
       "apiVersion": 2
     },
@@ -2494,7 +2494,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/avbaron.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/avbaron.js",
       "sha256": "8f9d0125ee82a4e27460b8119a7ce2e1ca44e332e488e256c9301c2a707d211d",
       "apiVersion": 2
     },
@@ -2506,7 +2506,7 @@
       "type": "comic",
       "category": "doujin",
       "description": "本子图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/reycomix.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/reycomix.js",
       "sha256": "06ef414ea017e4832ee4657105764caba1f73ba4c925fd548bd068ed1713ed7b",
       "apiVersion": 2
     },
@@ -2518,7 +2518,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/dickhardon.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/dickhardon.js",
       "sha256": "07c93734116a194ae56b86e82f1e085c3fbc60d588debe521483166b88ed76a7",
       "apiVersion": 2
     },
@@ -2530,7 +2530,7 @@
       "type": "comic",
       "category": "doujin",
       "description": "本子图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/quadrinhosdesexo.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/quadrinhosdesexo.js",
       "sha256": "904e955c19130450b3cdd65339e869daf33ed9512d554361914cdb7eacb35631",
       "apiVersion": 2
     },
@@ -2542,7 +2542,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/javfree.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/javfree.js",
       "sha256": "03e56a16b615a4ae532c00db13f8556391b8a471c023a016761cfe2bbe0ecf66",
       "apiVersion": 2
     },
@@ -2554,7 +2554,7 @@
       "type": "comic",
       "category": "doujin",
       "description": "本子图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/tophentaicomics.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/tophentaicomics.js",
       "sha256": "c119341106de151b7866f5ab68c4988da479dba33a4fa04dffbcd3e56927db47",
       "apiVersion": 2
     },
@@ -2566,7 +2566,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/eurosexygirls.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/eurosexygirls.js",
       "sha256": "d73666f85d710c677393f1ab120706be3ead537a6fbbfb763bb7eb0ec510007b",
       "apiVersion": 2
     },
@@ -2578,7 +2578,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/directbigboobs.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/directbigboobs.js",
       "sha256": "93ee2966a352199b3dfc74b08548ce39c19308b25fd4ec0e40adda6d6de583d5",
       "apiVersion": 2
     },
@@ -2590,7 +2590,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/nnteens.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/nnteens.js",
       "sha256": "f475257af41cecb4017b9659ad0977ba9ecb3fba56fa6c7bf505018bcc446a0e",
       "apiVersion": 2
     },
@@ -2602,7 +2602,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/latinsexygirls.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/latinsexygirls.js",
       "sha256": "3621b890f16612c542f57697e4fe3d7a5451f8cf04fdf9523f06e92decfbffc7",
       "apiVersion": 2
     },
@@ -2614,7 +2614,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/seemybf.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/seemybf.js",
       "sha256": "10c3eacb4db945d57ef5408840876a3fe3b45fed4f69f423eca173459dbba779",
       "apiVersion": 2
     },
@@ -2626,7 +2626,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/ebonysexygirls.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/ebonysexygirls.js",
       "sha256": "1c8b1da2fe46388fadd3db1adef0ac8b89db1289ff3ad196539a76486795152b",
       "apiVersion": 2
     },
@@ -2638,7 +2638,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/tokimekis.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/tokimekis.js",
       "sha256": "dd2483161e601735f192b7e4ce8a4f33a0fd490f4a38992a265c0361fc658a4c",
       "apiVersion": 2
     },
@@ -2650,7 +2650,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/asiansexiestgirls.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/asiansexiestgirls.js",
       "sha256": "ca303a9aaa298d4422122f535703bf3584c4aa48c2fd30b0d9fb06ff58a4d742",
       "apiVersion": 2
     },
@@ -2662,7 +2662,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/coroascaseiras.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/coroascaseiras.js",
       "sha256": "b9cce34cc01549453c1053faf70b7ead98b256c65e1155225f387234de174989",
       "apiVersion": 2
     },
@@ -2674,7 +2674,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/onlyteasefan.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/onlyteasefan.js",
       "sha256": "b09d803033d207a167dbb3b82ce0e45d557a44a70fdd86b4359ac182d21ec84a",
       "apiVersion": 2
     },
@@ -2686,7 +2686,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/virtualpornfan.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/virtualpornfan.js",
       "sha256": "b70d208b0a3e9aa97c71237047c40bf0a55318f4dcd14c4871579b263880db44",
       "apiVersion": 2
     },
@@ -2698,7 +2698,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/edbaron.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/edbaron.js",
       "sha256": "a7537cf975f2966917127da5b56a45f9c6a1c8a84c6926fba416a46e8587a2ce",
       "apiVersion": 2
     },
@@ -2710,7 +2710,7 @@
       "type": "comic",
       "category": "illustration",
       "description": "二次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/bigtitsaiporn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/bigtitsaiporn.js",
       "sha256": "34086c05e8ffd10e6738426317ec733bb93c2bd9d383c8ba2c5d1f09c1b6e8a4",
       "apiVersion": 2
     },
@@ -2722,7 +2722,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/wowgirlsfan.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/wowgirlsfan.js",
       "sha256": "d0daba9b79202aff89166aea9e4c55217138325a3c6ff0def2be69cb6c67e760",
       "apiVersion": 2
     },
@@ -2734,7 +2734,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/naturalsfan.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/naturalsfan.js",
       "sha256": "49faf18d055da1532cd774cdd2079142ed826a8bf85588d322e3bf10914b2788",
       "apiVersion": 2
     },
@@ -2746,7 +2746,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/dynastyseries.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/dynastyseries.js",
       "sha256": "af3846c092509a561d2566a922939ba97463434d51967fc830fa8bcef2f85867",
       "apiVersion": 2
     },
@@ -2758,7 +2758,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/sexfiles.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/sexfiles.js",
       "sha256": "8af61201ab45ca50da6f9c16eff71f33f42b287790033e4f50ea295673053348",
       "apiVersion": 2
     },
@@ -2770,7 +2770,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/watchdudes.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/watchdudes.js",
       "sha256": "49dd87203daf50b07e45b82026629bad3a4fd8c9f591887538c94dd36fb23065",
       "apiVersion": 2
     },
@@ -2782,20 +2782,8 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/minhamulher.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/minhamulher.js",
       "sha256": "baafd8d7a56a6bf9ff9048dc3b4634dbdd096e6a90294a5135d1fe0ba315dc18",
-      "apiVersion": 2
-    },
-    {
-      "key": "nudepicshd",
-      "name": "NudePicsHD",
-      "version": "0.0.2",
-      "minAppVersion": "0.13.6",
-      "type": "comic",
-      "category": "gallery",
-      "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/nudepicshd.js",
-      "sha256": "123d42d45f95964fb910219a47b9dae0a63c3aa876208f67f66ab5e3fb1cfe57",
       "apiVersion": 2
     },
     {
@@ -2806,7 +2794,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/nudehotbabes.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/nudehotbabes.js",
       "sha256": "1f4215c15fa9dbcac7f5efa1da1a1271a03dfb1871fd90c1b957b829dc2b0a2b",
       "apiVersion": 2
     },
@@ -2818,7 +2806,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/pandalovesporn.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/pandalovesporn.js",
       "sha256": "918e547149b53936b59ea9ec483e7e65242165d69799fdc19f06465f1b913958",
       "apiVersion": 2
     },
@@ -2830,7 +2818,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/xnudes.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/xnudes.js",
       "sha256": "89f0b1fd582689418cef76ca5802069adf362a4061329b0859f8aa174899a5fc",
       "apiVersion": 2
     },
@@ -2842,7 +2830,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/2busty.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/2busty.js",
       "sha256": "273c4cf3983b78810ffeb5a94ba986e3fce64428776c7b41fc3d66439bb81c49",
       "apiVersion": 2
     },
@@ -2854,7 +2842,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/anesidoralove.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/anesidoralove.js",
       "sha256": "bc5cf282c878218e140007301dff2737e2938e88adcc78754fec380c8aa1304b",
       "apiVersion": 2
     },
@@ -2866,7 +2854,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/sexybeauties.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/sexybeauties.js",
       "sha256": "dd3db927097be0562d55b75e69a1ffe889f6077ec719bb5a83c7d57514ddb83e",
       "apiVersion": 2
     },
@@ -2878,7 +2866,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/brutaljav.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/brutaljav.js",
       "sha256": "320235057c697f33ac9b4bff367a51992a77b8a317f78ef275401c2835579a18",
       "apiVersion": 2
     },
@@ -2890,7 +2878,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/famosasnuas.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/famosasnuas.js",
       "sha256": "2c8443f97a6c556cf0c3333d7b9a6c55aadfc540747cdffea7c7340a59976fc8",
       "apiVersion": 2
     },
@@ -2902,7 +2890,7 @@
       "type": "comic",
       "category": "gallery",
       "description": "三次元图集，走官方 REST 接口，支持搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/kanonitv.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/kanonitv.js",
       "sha256": "4a5ba63eae81f8d29efbacc4fbbb490c7d941a9e33347544142deff52c7c875a",
       "apiVersion": 2
     },
@@ -2914,7 +2902,7 @@
       "type": "comic",
       "category": "jav",
       "description": "JAV 数据库样本图集，支持有码与欧美列表、搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/javdb.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/javdb.js",
       "sha256": "f51d8cf8d8f85c50f11b0bb0c1b04f2ebb781dd00dee729fed7579c2612b5c8b",
       "apiVersion": 2
     },
@@ -2926,7 +2914,7 @@
       "type": "video",
       "category": "adult",
       "description": "日本素人视频，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/tokyomotion.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/tokyomotion.js",
       "sha256": "bac8a77b98dc34a1f970cb728ca922328f433140c963af1786d5015760243030",
       "apiVersion": 2
     },
@@ -2938,7 +2926,7 @@
       "type": "video",
       "category": "jav",
       "description": "中文字幕 AV 在线站，支持最新与搜索",
-      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/110f082b2656cb18670ce7208b9112de4c4335aa/assets/sources/javhdtv.js",
+      "url": "https://raw.githubusercontent.com/sucipnoto5-bit/hentaipark-thirdparty/c3c81da27bca8086a4a11a6b7fbe1c2b119a63bd/assets/sources/javhdtv.js",
       "sha256": "38485aff83978e98197092e323324c43f8ca3ee51b53009fb72b189cd88bfb08",
       "apiVersion": 2
     }
