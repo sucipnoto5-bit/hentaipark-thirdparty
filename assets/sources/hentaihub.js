@@ -80,7 +80,7 @@
   ];
 
   Park.register(Object.assign({}, CFG, {
-    version: '0.0.17',
+    version: '0.0.19',
     settings: [{key:'sitePlayer',type:'switch',label:'Открывать плеер сайта',default:false}],
     account: {
       type: 'password',
@@ -522,12 +522,22 @@
         let u;
         try { u=new URL(raw,url); } catch (_) { return; }
         if (u.protocol!=='https:' || u.username || u.password || u.port || !this.domains.includes(u.hostname)) return;
-        // Only use direct episode renditions. A generic video element can be a loader or an ad.
-        const match=/^\/videos\/(\d+)\/\1_(subs|rus)_(2160|1440|1080|720|480|360|240)p?\.(mp4|m3u8)$/i.exec(u.pathname);
+        // Используем только прямые файлы эпизодов. Общий video-тег может быть рекламой или загрузчиком.
+        const match=
+          /^\/videos\/(\d+)\/\1_(subs|rus|raw)_(2160|1440|1080|720|480|360|240)p?\.(mp4|m3u8)$/i.exec(u.pathname) ||
+          /^\/(\d+)_(subs|rus|raw)_(2160|1440|1080|720|480|360|240)p?\.(mp4|m3u8)$/i.exec(u.pathname) ||
+          /^\/([^/]*\/)?(\d+)_video_(raw|subs|rus)_(2160|1440|1080|720|480|360|240)p?\.(mp4|m3u8)$/i.exec(u.pathname);
         if (!match) return;
-        const [,group,track,height,ext]=match;
+        let group, track, height, ext;
+        if (/^\/videos\//i.test(u.pathname)) {
+          [,group,track,height,ext]=match;
+        } else if (/^\/[^/]+_(subs|rus|raw)_/i.test(u.pathname) && u.pathname.indexOf('_video_')<0) {
+          [,group,track,height,ext]=match;
+        } else {
+          [, ,group,track,height,ext]=match;
+        }
         const quality=Number(height);
-        const name=track.toLowerCase()==='subs'?'Субтитры':'Озвучка';
+        const name=track.toLowerCase()==='subs'?'Субтитры':track.toLowerCase()==='rus'?'Озвучка':'Без дорожки';
         streams.set(u.href,{group,url:u.href,quality,label:name+' · '+quality+'p',
           format:ext.toLowerCase()==='m3u8'?'hls':'mp4',headers:{Referer:url}});
       };
@@ -537,7 +547,7 @@
       }
       const scan=text=>{
         const data=String(text).replace(/\\\//g,'/').replace(/\\u002f/gi,'/').replace(/\\u0026/gi,'&').replace(/&amp;/g,'&');
-        for (const m of data.matchAll(/(?:^|["'\s=\]])((?:https?:)?\/\/[\w.-]+\/videos\/[^"'\s<>\\,]+|\/videos\/[^"'\s<>\\,]+)/gi)) collect(m[1]);
+        for (const m of data.matchAll(/(?:^|["'\s=\]])((?:https?:)?\/\/[^"'\s<>\\,]+|\/[^"'\s<>\\,]*_video_(?:raw|subs|rus)_\d+(?:p)?\.(?:mp4|m3u8)|\/videos\/[^"'\s<>\\,]+)/gi)) collect(m[1]);
       };
       for (const el of doc.querySelectorAll('script,[data-setup],[data-playlist],[data-player],[data-file]')) {
         if (el.closest('.preview,.trailer,.advertisement,.related')) continue;
@@ -548,23 +558,25 @@
       if (!expected) return fallback();
       let selected=[...streams.values()].filter(item=>item.group===expected);
       if (!selected.length) {
-        // Confirm dynamically assigned sources without downloading a movie in the JS runtime.
-        const candidate=this.CDN+'/videos/'+expected+'/'+expected+'_subs_1080.mp4?2';
-        let confirmed=false;
-        try {
-          const head=await this.http.request({url:candidate,method:'HEAD',mode:'native',
-            headers:{Referer:url},followRedirects:false,timeout:6000});
-          const headers=Object.fromEntries(Object.entries(head.headers||{}).map(([k,v])=>[k.toLowerCase(),v]));
-          const length=Number(headers['content-length']);
-          const isVideo=/^video\/mp4\b/i.test(headers['content-type']||'');
-          if (head.ok && (!isVideo || (Number.isFinite(length) && length<2097152))) return fallback();
-          confirmed=head.ok && isVideo && length>=2097152;
-          if (!head.ok && ![403,405,501].includes(head.status)) return fallback();
-        } catch (e) {
-          if (!['TIMEOUT','NETWORK'].includes(e?.code)) throw e;
+        // Подтверждаем варианты с указанными в браузере raw/subs форматами без загрузки полного ролика.
+        const candidates=[];
+        for (const quality of [1080,720,480,360]) {
+          candidates.push(this.CDN+'/'+expected+'_video_raw_'+quality+'.mp4');
+          candidates.push(this.CDN+'/videos/'+expected+'/'+expected+'_subs_'+quality+'.mp4');
+          candidates.push(this.CDN+'/'+expected+'_subs_'+quality+'.mp4');
+          candidates.push(this.CDN+'/videos/'+expected+'/'+expected+'_rus_'+quality+'.mp4');
         }
-        // This exact URL was also observed in the browser media request for 4017.
-        if (confirmed || expected==='4017') collect(candidate);
+        for (const candidate of candidates) {
+          try {
+            const head=await this.http.request({url:candidate,method:'HEAD',mode:'native',
+              headers:{Referer:url},followRedirects:false,timeout:3000});
+            const headers=Object.fromEntries(Object.entries(head.headers||{}).map(([k,v])=>[k.toLowerCase(),v]));
+            const length=Number(headers['content-length']);
+            const isVideo=/^video\/mp4\b/i.test(headers['content-type']||'');
+            if (head.ok && isVideo && (!Number.isFinite(length) || length>=2097152)) collect(candidate);
+          } catch (_) {}
+          if ([...streams.values()].some(item=>item.group===expected)) break;
+        }
         selected=[...streams.values()].filter(item=>item.group===expected);
       }
       if (!selected.length) return fallback();
