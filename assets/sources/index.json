@@ -4053,6 +4053,16 @@
       "description": "英文视频站，欧美内容"
     },
     {
+      "key": "hentaihub",
+      "name": "HentaiHub",
+      "version": "0.0.17",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "anime",
+      "file": "hentaihub.js",
+      "description": "Hentai (субтитры)"
+    },
+    {
       "key": "hentaiz2",
       "name": "HentaiZ",
       "version": "0.1.18",
