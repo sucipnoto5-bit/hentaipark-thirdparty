@@ -80,7 +80,7 @@
   ];
 
   Park.register(Object.assign({}, CFG, {
-    version: '0.0.17',
+    version: '0.0.18',
     settings: [{key:'sitePlayer',type:'switch',label:'Открывать плеер сайта',default:false}],
     account: {
       type: 'password',
