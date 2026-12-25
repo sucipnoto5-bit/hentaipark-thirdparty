@@ -80,14 +80,14 @@
   ];
 
   Park.register(Object.assign({}, CFG, {
-    version: '0.0.20',
+    version: '0.0.21',
     settings: [{key:'sitePlayer',type:'switch',label:'Открывать плеер сайта',default:false}],
     account: {
       type: 'password',
       title: 'Вход в HentaiHub',
       hint: 'Логин или e-mail и пароль аккаунта HentaiHub. Пароль не сохраняется отдельно: приложение сохраняет только входные Cookie сессии.',
-      loginUrl: CFG.BASE + '/index.php?do=login',
-      cookieUrl: CFG.BASE + '/',
+      loginUrl: 'https://v2.hentai-hub.net/index.php?do=login',
+      cookieUrl: 'https://v2.hentai-hub.net/',
       requiredCookies: ['dle_user_id', 'dle_password'],
       fields: [
         {key:'login',label:'Логин или e-mail'},
@@ -99,7 +99,8 @@
         const password = String(values?.password || '').trim();
         if (!login || !password) throw Park.error('LOGIN_REQUIRED', 'Введите логин и пароль.');
 
-        const loginUrl = CFG.BASE + '/index.php?do=login';
+        const accountBase = 'https://v2.hentai-hub.net';
+        const loginUrl = accountBase + '/index.php?do=login';
         let res;
         try {
           res = await this.http.post(loginUrl, {
@@ -108,7 +109,7 @@
             followRedirects: true,
             headers: {
               Referer: loginUrl,
-              Origin: CFG.BASE,
+              Origin: accountBase,
               'X-Requested-With': 'XMLHttpRequest'
             },
             form: {login_name: login, login_password: password, login: 'submit'}
@@ -128,7 +129,7 @@
           throw Park.error('LOGIN_REQUIRED', 'Неверный логин или пароль.');
         }
 
-        const cookies = await this.cookies.get(CFG.BASE + '/');
+        const cookies = await this.cookies.get(accountBase + '/');
         if (!cookies.dle_user_id || !cookies.dle_password) {
           throw Park.error('LOGIN_REQUIRED', 'Вход не подтверждён сайтом. Проверьте логин и пароль.');
         }
@@ -140,7 +141,8 @@
       },
 
       async status() {
-        const cookies = await this.cookies.get(CFG.BASE + '/');
+        const accountBase = 'https://v2.hentai-hub.net';
+        const cookies = await this.cookies.get(accountBase + '/');
         const configured = !!(cookies.dle_user_id || cookies.dle_password);
         if (!cookies.dle_user_id || !cookies.dle_password) {
           this.store.set('account', null);
@@ -150,7 +152,7 @@
 
         let res;
         try {
-          res = await this.http.get(CFG.BASE + '/', {headers:{Referer:CFG.BASE+'/'}});
+          res = await this.http.get(accountBase + '/', {headers:{Referer:accountBase+'/'}});
         } catch (e) {
           if (e?.code === 'CONFIRM_REQUIRED') throw e;
           this.store.set('account', null);
@@ -158,7 +160,7 @@
           return {loggedIn:false, configured:true, name:''};
         }
 
-        this.checkAccess(res, CFG.BASE + '/');
+        this.checkAccess(res, accountBase + '/');
         if (!res?.ok || typeof res.body !== 'string') {
           this.store.set('account', null);
           await this.store.flush();
@@ -185,12 +187,13 @@
       },
 
       async logout() {
+        const accountBase = 'https://v2.hentai-hub.net';
         try {
-          await this.http.get(CFG.BASE + '/index.php?action=logout', {
-            headers:{Referer:CFG.BASE+'/'}, followRedirects:true
+          await this.http.get(accountBase + '/index.php?action=logout', {
+            headers:{Referer:accountBase+'/'}, followRedirects:true
           });
         } catch (_) {}
-        await this.cookies.clear(CFG.BASE + '/');
+        await this.cookies.clear(accountBase + '/');
         this.store.set('account', null);
         await this.store.flush();
       }
