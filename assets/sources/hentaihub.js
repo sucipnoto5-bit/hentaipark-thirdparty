@@ -80,7 +80,7 @@
   ];
 
   Park.register(Object.assign({}, CFG, {
-    version: '0.0.19',
+    version: '0.0.20',
     settings: [{key:'sitePlayer',type:'switch',label:'Открывать плеер сайта',default:false}],
     account: {
       type: 'password',
@@ -201,7 +201,8 @@
     network: {
       mode: 'auto', origin: CFG.BASE, vpnHint: false,
       confirmation: {
-        selector: 'input[type="checkbox"][id*="age" i], input[type="checkbox"][name*="age" i], form[action*="age-check"], #age-gate, .age-gate'
+        selector: '#age-gate, .age-gate, #age_gate, [id*="age-verif" i], [class*="age-verif" i], #canvasCaptcha, #patternCaptcha, .captcha-container, .captcha-image',
+        readySelector: '#dle-content, .main-container, .card-poster, .recent_up_main'
       }
     },
 
@@ -515,6 +516,15 @@
       const url=this.workUrl(value,episode);
       const fallback=()=>{throw Park.error('UNSUPPORTED','HentaiHub: используется веб-плеер сайта.');};
       if (this.config?.sitePlayer === true) return fallback();
+      const expected=/^(\d+)(?:-|$)/.exec(this.slug(url))?.[1];
+      if (!expected) return fallback();
+      // Сайт хранит прямые MP4-файлы эпизода по номеру тайтла.
+      const direct=[];
+      for (const quality of [1080,720,480,360,240]) {
+        direct.push({url:this.CDN+'//videos/'+expected+'/'+expected+'_video_subs_'+quality+'.mp4',quality,label:'Субтитры · '+quality+'p',format:'mp4',headers:{Referer:url}});
+        direct.push({url:this.CDN+'/videos/'+expected+'/'+expected+'_subs_'+quality+'.mp4',quality,label:'Субтитры · '+quality+'p',format:'mp4',headers:{Referer:url}});
+      }
+      if (direct.length) return direct.sort((a,b)=>b.quality-a.quality);
       const {doc}=await this.readTitle(url);
       const streams=new Map();
       const collect=(raw)=>{
@@ -554,8 +564,6 @@
         if (el.tagName==='SCRIPT') scan(el.textContent);
         for (const k of ['data-setup','data-playlist','data-player','data-file']) if (el.hasAttribute(k)) scan(el.getAttribute(k));
       }
-      const expected=/^(\d+)(?:-|$)/.exec(this.slug(url))?.[1];
-      if (!expected) return fallback();
       let selected=[...streams.values()].filter(item=>item.group===expected);
       if (!selected.length) {
         // Подтверждаем варианты с указанными в браузере raw/subs форматами без загрузки полного ролика.
