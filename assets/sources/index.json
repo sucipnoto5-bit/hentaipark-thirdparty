@@ -1,0 +1,16 @@
+{
+  "name": "HentaiPark 第三方源",
+  "apiVersion": 2,
+  "sources": [
+    {
+      "key": "hentaihub",
+      "name": "HentaiHub",
+      "version": "0.0.22",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "anime",
+      "file": "hentaihub.js",
+      "description": "Hentai (субтитры)"
+    }
+  ]
+}
