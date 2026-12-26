@@ -6,7 +6,7 @@
     color: '#9B59B6',
     homepage: 'https://v4.hentai-hub.net',
     description: 'Hentai (субтитры)',
-    domains: ['v4.hentai-hub.net', 'hentai-hub.net', 'cdn2.hentaigo.me'],
+    domains: ['hentai-hub.net'],
     BASE: 'https://v4.hentai-hub.net',
     CDN: 'https://cdn2.hentaigo.me',
     imageHeaders: {
@@ -15,8 +15,7 @@
     media: {
       mode: 'native',
       origin: 'https://v4.hentai-hub.net',
-      scope: 'session',
-      domains: ['v4.hentai-hub.net', 'hentai-hub.net', 'cdn2.hentaigo.me']
+      scope: 'session'
     }
   };
 
@@ -81,14 +80,15 @@
   ];
 
   Park.register(Object.assign({}, CFG, {
-    version: '0.0.22',
+    version: '0.0.23',
+    apiVersion: 2,
     settings: [{key:'sitePlayer',type:'switch',label:'Открывать плеер сайта',default:false}],
     account: {
       type: 'password',
       title: 'Вход в HentaiHub',
       hint: 'Логин или e-mail и пароль аккаунта HentaiHub. Пароль не сохраняется отдельно: приложение сохраняет только входные Cookie сессии.',
-      loginUrl: 'https://v2.hentai-hub.net/index.php?do=login',
-      cookieUrl: 'https://v2.hentai-hub.net/',
+      loginUrl: 'https://v4.hentai-hub.net/index.php?do=login',
+      cookieUrl: 'https://v4.hentai-hub.net/',
       requiredCookies: ['dle_user_id', 'dle_password'],
       fields: [
         {key:'login',label:'Логин или e-mail'},
@@ -100,13 +100,12 @@
         const password = String(values?.password || '').trim();
         if (!login || !password) throw Park.error('LOGIN_REQUIRED', 'Введите логин и пароль.');
 
-        const accountBase = 'https://v2.hentai-hub.net';
+        const accountBase = 'https://v4.hentai-hub.net';
         const loginUrl = accountBase + '/index.php?do=login';
         let res;
         try {
           res = await this.http.post(loginUrl, {
             mode: 'native',
-            readOnly: true,
             followRedirects: true,
             headers: {
               Referer: loginUrl,
@@ -142,7 +141,7 @@
       },
 
       async status() {
-        const accountBase = 'https://v2.hentai-hub.net';
+        const accountBase = 'https://v4.hentai-hub.net';
         const cookies = await this.cookies.get(accountBase + '/');
         const configured = !!(cookies.dle_user_id || cookies.dle_password);
         if (!cookies.dle_user_id || !cookies.dle_password) {
@@ -188,7 +187,7 @@
       },
 
       async logout() {
-        const accountBase = 'https://v2.hentai-hub.net';
+        const accountBase = 'https://v4.hentai-hub.net';
         try {
           await this.http.get(accountBase + '/index.php?action=logout', {
             headers:{Referer:accountBase+'/'}, followRedirects:true
@@ -203,32 +202,24 @@
     type: 'video',
     category: 'anime',
     network: {
-      mode: 'auto',
-      origin: CFG.BASE,
-      vpnHint: false,
+      mode: 'auto', origin: CFG.BASE, vpnHint: false,
       confirmation: {
-        selector: '#age-gate, .age-gate, #age_gate, [id*="age-verif" i], [class*="age-verif" i], #canvasCaptcha, #patternCaptcha, .captcha-container, .captcha-image',
-        readySelector: '#dle-content, .main-container, .card-poster, .recent_up_main'
+        message: 'Подтвердите возраст на сайте, выполните проверку и дождитесь загрузки каталога.',
+        selector: '#age-gate, .age-gate, #age_gate, [id*="age-verif" i], [class*="age-verif" i], #canvasCaptcha, #patternCaptcha, .captcha-container, .captcha-image, input[type="checkbox"][name*="age" i], form[action*="age-verification"]',
+        readySelector: '#dle-content, .card-poster, .recent_up_main, a.card-link, a[href*="action=logout"], video'
       }
     },
 
     checkAccess(res, url) {
       if (typeof res?.body !== 'string' || !/^\s*</.test(res.body)) return;
       const doc = parseHtml(res.body);
-      if (!doc) return;
-      const title = textOf(doc.querySelector('title')).replace(/\s+/g, ' ');
-      const text = textOf(doc.querySelector('body')).replace(/\s+/g, ' ');
-      if (
-        /подтвердите возраст|подтверждение возраста|age verification/i.test(title) ||
-        (/мне исполнилось 18 лет/i.test(text) && /закрашенные точки|сайт для взрослых/i.test(text))
-      ) {
-        const targetUrl = res.url || url || (this.BASE + '/');
-        throw Park.error('CONFIRM_REQUIRED', 'Подтвердите возраст на сайте и повторите попытку.', {
-          url: targetUrl
-        });
+      const title = textOf(doc?.querySelector('title')).replace(/\s+/g, ' ');
+      const text = textOf(doc?.querySelector('body')).replace(/\s+/g, ' ');
+      if (/подтвердите возраст|подтверждение возраста|age verification/i.test(title) ||
+          (/мне исполнилось 18 лет/i.test(text) && /закрашенные точки|сайт для взрослых/i.test(text))) {
+        throw Park.error('CONFIRM_REQUIRED', 'Подтвердите возраст на HentaiHub, дождитесь открытия каталога и повторите действие.', {url: CFG.BASE + '/'});
       }
     },
-
     defaultFeed: 'home',
     feeds: [
       { key: 'latest', label: 'Новые', options },
@@ -243,7 +234,8 @@
       ] },
       { key: 'recommended', label: 'Рекомендации' },
       { key: 'rating', label: 'Рейтинг', options },
-      { key: 'home', label: 'Главная', options }
+      { key: 'home', label: 'Главная', options },
+      { key: 'confirmAge', label: 'Подтвердить возраст' }
     ],
 
     searchFilters: options,
@@ -255,7 +247,6 @@
       this.checkAccess(res,url);
       if (res?.ok && typeof res.body==='string') {
         const doc = parseHtml(res.body);
-        if (!doc) return [...names].slice(0,500).map(label=>({label,value:label}));
         const labels = new Map([...doc.querySelectorAll('label[for]')].map(l=>[l.getAttribute('for'),l]));
         for (const el of doc.querySelectorAll('input[type="checkbox"], [data-tag], [data-tag-id]')) {
           const label=el.closest('label') || labels.get(el.id);
@@ -466,7 +457,6 @@
         headers:{Referer:url,'X-Requested-With':'XMLHttpRequest'},
         form:{params,user_hash:hash},followRedirects:false
       });
-      this.checkAccess(res,url);
       if (!res?.ok || typeof res.body!=='string') throw new Error('HentaiHub: ошибка рейтинга HTTP '+res?.status);
       const {items}=this.parseCards(res.body);
       if (!items.length) throw new Error('HentaiHub: рейтинг пуст. Проверьте доступ через «Как на сайте».');
@@ -474,7 +464,11 @@
     },
 
     async feed(key, req) {
+      if (key === 'confirmAge') {
+        throw Park.error('CONFIRM_REQUIRED', 'Пройдите проверку на сайте и вернитесь в раздел «Главная».', {url: CFG.BASE+'/'});
+      }
       if (key === 'home') {
+        // With no user filters, keep the original document navigation for manual verification.
         const f=req?.options || {};
         const filtered=(f.sorting && f.sorting!=='feed') ||
           ['quickTags','tags','studios','extraStudio','extraTags','preset'].some(k=>
@@ -505,7 +499,7 @@
     },
 
     async readTitle(url) {
-      const res=await this.http.get(url,{headers:{Referer:this.BASE+'/'}});
+      const res=await this.http.get(url,{document:true});
       this.checkAccess(res,url);
       if (!res?.ok) throw Park.error(res?.status===404?'NOT_FOUND':'HTTP','HentaiHub: тайтл, HTTP '+(res?.status || 0));
       return {doc:parseHtml(res.body),html:String(res.body||'')};
@@ -532,87 +526,44 @@
       if (this.config?.sitePlayer === true) return fallback();
       const expected=/^(\d+)(?:-|$)/.exec(this.slug(url))?.[1];
       if (!expected) return fallback();
-
       const {doc}=await this.readTitle(url);
       const streams=new Map();
-      const collect=(raw)=>{
-        if (!raw) return;
+      const names={subs:'Субтитры',rus:'Озвучка',raw:'Оригинал'};
+      const decode=v=>String(v || '').replace(/\\\//g,'/').replace(/\\u002f/gi,'/')
+        .replace(/\\u0026/gi,'&').replace(/&amp;/gi,'&').replace(/\\u003d/gi,'=');
+      const collect=raw=>{
+        const source=decode(raw).trim();
+        if (!/^(?:https:\/\/|\/|\.{1,2}\/|[\w%-]+\/|\d+_)/i.test(source) || /[\s"'<>\\]/.test(source)) return;
         let u;
-        try { u=new URL(raw,url); } catch (_) { return; }
-        if (u.protocol!=='https:' || u.username || u.password || u.port || !this.domains.includes(u.hostname)) return;
-        const match=
-          /^\/videos\/(\d+)\/\1_(subs|rus|raw)_(2160|1440|1080|720|480|360|240)p?\.(mp4|m3u8)$/i.exec(u.pathname) ||
-          /^\/(\d+)_(subs|rus|raw)_(2160|1440|1080|720|480|360|240)p?\.(mp4|m3u8)$/i.exec(u.pathname) ||
-          /^\/([^/]*\/)?(\d+)_video_(raw|subs|rus)_(2160|1440|1080|720|480|360|240)p?\.(mp4|m3u8)$/i.exec(u.pathname);
-        if (!match) return;
-        let group, track, height, ext;
-        if (/^\/videos\//i.test(u.pathname)) {
-          [,group,track,height,ext]=match;
-        } else if (/^\/[^/]+_(subs|rus|raw)_/i.test(u.pathname) && u.pathname.indexOf('_video_')<0) {
-          [,group,track,height,ext]=match;
-        } else {
-          [, ,group,track,height,ext]=match;
-        }
-        const quality=Number(height);
-        const name=track.toLowerCase()==='subs'?'Субтитры':track.toLowerCase()==='rus'?'Озвучка':'Без дорожки';
-        streams.set(u.href,{
-          group,
-          url:u.href,
-          quality,
-          label:name+' · '+quality+'p',
-          format:ext.toLowerCase()==='m3u8'?'hls':'mp4',
-          headers:{Referer:url, Origin:this.BASE}
-        });
+        try { u=new URL(source,url); } catch (_) { return; }
+        if (![this.BASE,'https://hentai-hub.net',this.CDN].includes(u.origin) ||
+            u.username || u.password || u.protocol!=='https:') return;
+        const m=/\/(\d+)_(?:video_)?(subs|rus|raw)_(2160|1440|1080|720|480|360|240)p?\.(mp4|m3u8)$/i.exec(u.pathname);
+        if (!m || m[1]!==expected) return;
+        const track=m[2].toLowerCase(), quality=Number(m[3]);
+        streams.set(u.href,{url:u.href,quality,label:names[track]+' · '+quality+'p',
+          format:m[4].toLowerCase()==='mp4'?'mp4':'hls',
+          headers:{Referer:u.origin===this.BASE?url:this.BASE+'/'}});
       };
-
-      if (doc) {
-        for (const el of doc.querySelectorAll('video,source,[data-file],[data-video],meta[property^="og:video"]')) {
-          if (el.closest('[data-preview],.preview,.trailer,.advertisement,.related')) continue;
-          for (const attr of ['src','data-src','data-file','data-video','content']) collect(el.getAttribute(attr));
-        }
-        const scan=text=>{
-          const data=String(text).replace(/\\\//g,'/').replace(/\\u002f/gi,'/').replace(/\\u0026/gi,'&').replace(/&amp;/g,'&');
-          for (const m of data.matchAll(/(?:^|["'\s=\]])((?:https?:)?\/\/[^"'\s<>\\,]+|\/[^"'\s<>\\,]*_video_(?:raw|subs|rus)_\d+(?:p)?\.(?:mp4|m3u8)|\/videos\/[^"'\s<>\\,]+)/gi)) collect(m[1]);
-        };
-        for (const el of doc.querySelectorAll('script,[data-setup],[data-playlist],[data-player],[data-file]')) {
-          if (el.closest('.preview,.trailer,.advertisement,.related')) continue;
-          if (el.tagName==='SCRIPT') scan(el.textContent);
-          for (const k of ['data-setup','data-playlist','data-player','data-file']) if (el.hasAttribute(k)) scan(el.getAttribute(k));
+      const scan=value=>{
+        const data=decode(value).replace(/\\(["'])/g,'$1');
+        const pattern=/(?:^|["'\s=\]])((?:(?:https:)?\/\/|\/|\.{1,2}\/)?[^"'\s<>\\]*?\d+_(?:video_)?(?:raw|subs|rus)_\d+p?\.(?:mp4|m3u8)(?:[?#][^"'\s<>\\]*)?)(?=$|["'\s<>,)])/gi;
+        for (const m of data.matchAll(pattern)) collect(m[1]);
+      };
+      const attrs=['data-setup','data-playlist','data-player','data-file','data-video','data-src'];
+      for (const el of doc.querySelectorAll('video,source,meta[property^="og:video"],script,'+attrs.map(k=>'['+k+']').join(','))) {
+        if (el.closest?.('[data-preview],.preview,.trailer,.advertisement,.related')) continue;
+        if (String(el.tagName).toLowerCase()==='script') scan(el.textContent);
+        for (const k of ['src','content',...attrs]) {
+          const raw=el.getAttribute(k);
+          if (!raw) continue;
+          if (/^(?:https:\/\/|\/|\.\.?\/|\d+_)/i.test(raw.trim())) collect(raw);
+          else scan(raw);
         }
       }
-
-      let selected=[...streams.values()].filter(item=>item.group===expected);
-      if (!selected.length) {
-        const candidates=[];
-        for (const quality of [1080,720,480,360,240]) {
-          candidates.push(this.CDN+'/'+expected+'_subs_'+quality+'.mp4');
-          candidates.push(this.CDN+'/videos/'+expected+'/'+expected+'_subs_'+quality+'.mp4');
-          candidates.push(this.CDN+'/videos/'+expected+'/'+expected+'_video_subs_'+quality+'.mp4');
-          candidates.push(this.CDN+'/'+expected+'_video_raw_'+quality+'.mp4');
-          candidates.push(this.CDN+'/videos/'+expected+'/'+expected+'_rus_'+quality+'.mp4');
-        }
-        for (const candidate of candidates) {
-          try {
-            const head=await this.http.request({
-              url:candidate,
-              method:'HEAD',
-              mode:'native',
-              headers:{Referer:url, Origin:this.BASE},
-              followRedirects:false,
-              timeout:3000
-            });
-            const headers=Object.fromEntries(Object.entries(head.headers||{}).map(([k,v])=>[k.toLowerCase(),v]));
-            const length=Number(headers['content-length']);
-            const isVideo=/^video\/mp4\b/i.test(headers['content-type']||'');
-            if (head.ok && isVideo && (!Number.isFinite(length) || length>=2097152)) collect(candidate);
-          } catch (_) {}
-          if ([...streams.values()].some(item=>item.group===expected)) break;
-        }
-        selected=[...streams.values()].filter(item=>item.group===expected);
-      }
-
-      if (!selected.length) return fallback();
-      return selected.sort((a,b)=>b.quality-a.quality || Number(b.url.includes('_subs_'))-Number(a.url.includes('_subs_'))).map(({group,...item})=>item);
+      if (!streams.size) return fallback();
+      return [...streams.values()].sort((a,b)=>b.quality-a.quality ||
+        Number(b.label.startsWith(names.subs))-Number(a.label.startsWith(names.subs)));
     },
 
     async webVideo(value,episode) {
