@@ -3,7 +3,7 @@
   const meta={
     "key": "japaneseasmr",
     "name": "JapaneseASMR",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "minAppVersion": "0.13.6",
     "apiVersion": 2,
     "type": "voice",
@@ -29,7 +29,7 @@
   }
   const plain=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
   async function get(ctx,url,headers){
-    const res=await ctx.http.get(url,headers?{headers}:{document:true});
+    const res=await ctx.http.get(url,headers?{headers,followRedirects:false}:{document:true});
     if(!res?.ok)fail('HTTP '+(res?.status||0),res?.status===401?'LOGIN_REQUIRED':res?.status===404?'NOT_FOUND':'HTTP');
     if(!headers)return Park.html.parse(res.body);
     try{return typeof res.body==='string'?JSON.parse(res.body):res.body}
@@ -44,11 +44,105 @@
     if(!/^\d+$/.test(id))fail('Ожидался номер записи.');
     return home+'/'+id+'/';
   }
-  async function catalog(ctx,req){
+  const select=(key,label,rows)=>({key,label,type:'select',default:rows[0][0],values:rows.map(([value,label])=>({value,label}))});
+  const ratings=[
+    ['sfw','SFW / 全年齢'],['r15','R-15'],['nsfw','NSFW / R18'],['otome','Otome / 女性向け'],
+    ['boyslove','Boys’ Love / ボーイズラブ'],['yuri','Yuri / Girls love / 百合'],
+    ['otokonoko','Otoko no ko / 男の娘'],['futanari','Futanari / フタナリ'],['r18g','R-18G / グロ']
+  ];
+  const sorts=[['recent','Сначала новые'],['dateoldest','Сначала старые'],['title','По названию'],['popular','Популярные'],['comments','По комментариям']];
+  const periods=[['recent','Недавние'],['month','Популярные за месяц'],['year','Популярные за год'],['alltime','Популярные за всё время'],['random','Случайные']];
+  const directories=[['tags','Теги'],['cv','CV · Актёры озвучки'],['circles','Circles · Студии']];
+  const dynamic=(key,label,dependsOn=[])=>({key,label,type:'select',dynamic:true,values:[],default:'',dependsOn});
+  const feeds=[
+    {key:'latest',label:'Все записи',options:[select('sort','Сортировка',sorts)]},
+    {key:'rating',label:'Рейтинг',options:[select('rating','Категория',ratings),select('period','Сортировка',periods)]},
+    ...directories.map(([key,label])=>({key,label,options:[dynamic('group','Группа · без выбора показаны новые записи'),dynamic('tag',label,['group']),select('period','Сортировка',periods)]}))
+  ];
+  const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+  function local(a,base){
+    const raw=attr(a,'href').trim();
+    if(!raw||raw.startsWith('#'))return '';
+    const url=https(raw,base);
+    return url&&new URL(url).origin===home?url.split('#')[0]:'';
+  }
+  function link(doc,key,base){
+    for(const a of doc.querySelectorAll('a[href]')){
+      const name=normalize(text(a).split('/')[0]);
+      if(name!==key&&!(key==='dateoldest'&&name==='oldest'))continue;
+      const url=local(a,base);
+      if(url)return url;
+    }
+    fail('На сайте не найдена ссылка «'+key+'».');
+  }
+  async function directory(ctx,key){
+    if(!directories.some(x=>x[0]===key))fail('Неизвестный справочник.');
+    const url=key==='tags'?home+'/tags/':link(await get(ctx,home+'/'),key,home+'/');
+    const doc=await get(ctx,url),root=doc.querySelector('.entry-content,.tagcloud,main,#content')||doc;
+    const tags=new Map();
+    for(const a of root.querySelectorAll('a[href]')){
+      const href=local(a,url),label=text(a);
+      if(!href||!label||href===url||a.closest?.('nav,aside,.sidebar,footer'))continue;
+      const u=new URL(href);
+      if(!/^\/(?:tag|tags|category|cv|voice[-_]?actors?|circles?|artists?|studios?|author|seiyuu)\/.+/i.test(u.pathname)&&!/[?&](tag|cat|cv|circle)=/.test(u.search)&&!a.closest?.('.tagcloud,.wp-block-tag-cloud')&&!attr(a,'rel').includes('tag'))continue;
+      tags.set(href,{value:href,label:label.slice(0,256)});
+    }
+    if(!tags.size)fail('Список тегов не найден.');
+    return [...tags.values()].sort((a,b)=>a.label<b.label?-1:a.label>b.label?1:0);
+  }
+  function groups(tags){
+    const rows=[];
+    for(let i=0;i<tags.length;i+=400){
+      const last=Math.min(i+399,tags.length-1);
+      rows.push({value:String(i),label:tags[i].label.slice(0,32)+' … '+tags[last].label.slice(0,32)});
+    }
+    return rows;
+  }
+  function part(tags,group){
+    if(!groups(tags).some(g=>g.value===String(group)))fail('Выберите группу заново.');
+    return tags.slice(Number(group),Number(group)+400);
+  }
+  function choice(rows,v){
+    v=v||rows[0][0];
+    if(!rows.some(x=>x[0]===v))fail('Неизвестный фильтр.');
+    return v;
+  }
+  async function listing(ctx,key,o,page,q){
+    let url=home+'/';
+    if(key==='latest'){
+      const sort=choice(sorts,o.sort);
+      if(sort!=='recent')url=link(await get(ctx,url),sort,url);
+    }else{
+      if(key==='rating')url=link(await get(ctx,url),choice(ratings,o.rating),url);
+      else{
+        if(!o.tag)return get(ctx,home+(page===1?'/':'/page/'+page+'/'));
+        const tags=await directory(ctx,key);
+        const row=part(tags,o.group).find(t=>t.value===o.tag);
+        if(!row)fail('Выберите тег заново.');
+        url=row.value;
+      }
+      const period=choice(periods,o.period);
+      const archive=await get(ctx,url);
+      if(period==='recent'){
+        const recent=Array.from(archive.querySelectorAll('a[href]')).find(a=>normalize(text(a))==='recent');
+        const target=recent&&local(recent,url);
+        if(!target||target===url){if(page===1)return archive}
+        else url=target;
+      }else url=link(archive,period,url);
+    }
+    if(q)url=home+'/?s='+enc(q);
+    if(page>1){
+      const [path,query]=url.split('?');
+      url=path.replace(/\/?$/,'/')+'page/'+page+'/'+(query?'?'+query:'');
+    }
+    return get(ctx,url);
+  }
+  async function catalog(ctx,req,key="latest"){
     const page=pageOf(req),q=String(req?.keyword||'').trim();
-    const doc=await get(ctx,home+(page===1?'/':'/page/'+page+'/')+(q?'?s='+enc(q):''));
+    const doc=await listing(ctx,key,req?.options||{},page,q);
     const items=new Map();
     for(const a of doc.querySelectorAll('a[href]')){
+      if(a.closest?.('aside,.sidebar,.widget,footer'))continue;
       const url=https(attr(a,'href'));
       if(!url||new URL(url).origin!==home)continue;
       const id=/^\/(\d+)\/?$/.exec(new URL(url).pathname)?.[1];
@@ -107,8 +201,12 @@
     return t;
   }
   Park.register({...base,domains:['japaneseasmr.com'],media:{mode:'native',origin:home,scope:'session'},
-    feeds:[{key:'latest',label:'Новые записи'}],
-    feed(k,req){return catalog(this,req)},
+    feeds,
+    async filterOptions({feed,filter,values}){
+      const tags=await directory(this,feed);
+      return filter==='group'?groups(tags):part(tags,values.group);
+    },
+    feed(k,req){return catalog(this,req,k)},
     search(req){return catalog(this,req)},
     async detail(id){
       const {title,cover,url}=await post(this,id);
