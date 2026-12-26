@@ -3,7 +3,7 @@
   const meta={
     "key": "hentailib",
     "name": "HentaiLib",
-    "version": "0.0.3",
+    "version": "0.0.5",
     "minAppVersion": "0.13.6",
     "apiVersion": 2,
     "type": "comic",
@@ -39,7 +39,7 @@
   }
   const base={...meta,homepage:home,network:{mode:'auto',origin:home},imageHeaders:{Referer:home+'/'},
     defaultFeed:'latest',feeds:[{key:'latest',label:'Обновления'}]};
-  const headers={Accept:'application/json',Referer:home+'/',...(lib?{'Site-Id':'4'}:{})};
+  const headers={Accept:'application/json',Referer:home+'/',...(lib?{'Site-Id':'4'}:{'x-client-name':'web'})};
   const api=lib?'https://api.cdnlibs.org/api':'https://api.remanga.org/api/v2';
   const homeApi='https://api.remanga.org/api';
   const cdn=lib?'https://img3.hentaicdn.org/':home+'/';
@@ -72,22 +72,42 @@
   function authHeaders(token){
     return token?{...headers,Authorization:'Bearer '+token}:headers;
   }
+  // Only retry read requests on the site's own HTTPS API. Never follow redirects
+  // carrying the session, and never retry a rejected credential.
+  async function apiGet(ctx,url,token,profile=false){
+    const opts={headers:authHeaders(token),followRedirects:false,mode:'native',timeout:profile?6500:12000};
+    const fallback=!lib&&url.startsWith('https://api.remanga.org/api/v2/');
+    let res;
+    try{
+      res=await ctx.http.get(url,opts);
+    }catch(e){
+      if(!fallback||['CANCELLED','BLOCKED','CONFIG','LOGIN_REQUIRED'].includes(e?.code))throw e;
+    }
+    if(fallback&&(!res||[0,408,500,502,503,504].includes(res.status)||
+       (res.ok&&typeof res.body==='string'&&/^\s*</.test(res.body)))){
+      res=await ctx.http.get(home+url.slice('https://api.remanga.org'.length),opts);
+    }
+    if(!res?.ok){
+      const status=res?.status||0;
+      if(profile&&[401,403,302].includes(status))return null;
+      fail('HTTP '+status,status===401?'LOGIN_REQUIRED':status===404?'NOT_FOUND':'HTTP');
+    }
+    try{return typeof res.body==='string'?JSON.parse(res.body):res.body}
+    catch(_){fail('Вместо JSON пришла веб-страница. Проверьте доступ к сайту.')}
+  }
   async function verify(ctx,token){
     if(!token)return null;
-    const res=await ctx.http.get(authUrl,{headers:authHeaders(token),followRedirects:false,mode:'native'});
-    if([401,403,302].includes(res?.status))return null;
-    if(!res?.ok)fail('Не удалось проверить вход. HTTP '+(res?.status||0),'HTTP');
-    let obj;
-    try{obj=typeof res.body==='string'?JSON.parse(res.body):res.body}catch(_){fail('Сервис профиля не вернул JSON.')}
-    const data=payload(obj),user=data?.user||data?.profile||data;
+    const obj=await apiGet(ctx,authUrl,token,true);
+    if(!obj)return null;
+    const data=payload(obj),user=data?.user?.id?data.user:data?.id?data:data?.profile||data;
     if(!user?.id&&!user?.user_id)return null;
     return {name:String(user.username||user.nickname||user.name||user.login||meta.name)};
   }
   const account={
     type:'session',required:true,title:'Вход в '+meta.name,
-    hint:'Выберите «Войти через сайт». После входа вернитесь на главную сайта и нажмите «Готово». В ручное поле пароль не вводите.',
-    loginDomains:lib?['auth.hentaicdn.org']:[],
-    loginUrl:home+(lib?'/ru':'/'),cookieUrl:home+'/',localStorageKeys:keys,
+    hint:'Выберите «Войти через сайт». Дождитесь возврата на сайт после входа и нажмите «Готово». В ручное поле пароль не вводите.',
+    loginDomains:lib?['auth.hentaicdn.org','auth.lib.social']:[],
+    loginUrl:home+(lib?'/ru/front/auth':'/'),cookieUrl:home+'/',localStorageKeys:keys,
     fields:[{key:'session',label:'Токен доступа своей сессии',secret:true}],
     async login(values){
       const token=sessionFrom(values);
@@ -110,7 +130,7 @@
   };
   async function request(ctx,path,legacy=false){
     const token=await currentSession(ctx);
-    try{return await get(ctx,(legacy&&!lib?homeApi:api)+path,authHeaders(token))}
+    try{return await apiGet(ctx,(legacy&&!lib?homeApi:api)+path,token)}
     catch(e){
       if(e.code==='LOGIN_REQUIRED'||(lib&&!token&&path.includes('/chapter?')&&e.code==='NOT_FOUND'))
         fail('Откройте «Аккаунт сайта», войдите и повторите действие.','LOGIN_REQUIRED');
