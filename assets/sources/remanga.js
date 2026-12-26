@@ -3,7 +3,7 @@
   const meta={
     "key": "remanga",
     "name": "ReManga",
-    "version": "0.0.6",
+    "version": "0.0.7",
     "minAppVersion": "0.13.6",
     "apiVersion": 2,
     "type": "comic",
@@ -53,6 +53,9 @@
   function sessionFrom(values){
     for(const k of ['session',...keys]){
       let v=values?.[k];
+      if(typeof v==='string'&&k==='session'&&v.includes('%')){
+        try{v=decodeURIComponent(v.trim())}catch(_){continue}
+      }
       if(typeof v==='string' && /^[{"\[]/.test(v.trim()))try{v=JSON.parse(v)}catch(_){continue}
       if(v&&typeof v==='object')v=v.token?.access_token||v.auth?.token?.access_token||v.data?.token?.access_token||v.access_token||v.accessToken||v.data?.access_token||v.tokens?.access||v.token;
       if(typeof v!=='string')continue;
@@ -63,7 +66,9 @@
   }
   // Android syncs WebView cookies before account.status when storage keys are empty.
   async function currentSession(ctx){
-    if(!lib&&ctx.cookies?.get){
+    const manual=ctx.store?.get('session','');
+    if(manual)return manual;
+    if(ctx.cookies?.get){
       const jar=await ctx.cookies.get(home+'/');
       let value=jar?.['auth:token']||jar?.['auth%3Atoken']||jar?.['auth%3atoken'];
       if(value){
@@ -71,7 +76,7 @@
         return sessionFrom({session:value});
       }
     }
-    return ctx.store?.get('session','')||'';
+    return '';
   }
   function authHeaders(token){
     return token?{...headers,Authorization:'Bearer '+token}:headers;
@@ -93,7 +98,8 @@
     }
     if(!res?.ok){
       const status=res?.status||0;
-      if(profile&&[401,403,302].includes(status))return null;
+      if(profile&&[401,302].includes(status))return null;
+      if(profile&&status===403)fail('Сайт отказал в доступе.','BLOCKED');
       fail('HTTP '+status,status===401?'LOGIN_REQUIRED':status===404?'NOT_FOUND':'HTTP');
     }
     try{return typeof res.body==='string'?JSON.parse(res.body):res.body}
@@ -109,7 +115,7 @@
   }
   const account={
     type:'session',required:true,title:'Вход в '+meta.name,
-    hint:'Выберите «Войти через сайт». Дождитесь возврата на сайт после входа и нажмите «Готово». В ручное поле пароль не вводите.',
+    hint:'Вставьте только действующий токен своей сессии. Пароль не вводите. Для смены активного аккаунта сначала выйдите из него.',
     loginDomains:lib?['auth.hentaicdn.org','auth.lib.social']:[],
     loginUrl:home+(lib?'/ru/front/auth':'/'),cookieUrl:home+'/',localStorageKeys:keys,
     fields:[{key:'session',label:'Токен доступа своей сессии',secret:true}],
@@ -117,7 +123,6 @@
       const token=sessionFrom(values);
       const user=await verify(this,token);
       if(!user)fail('Сайт не подтвердил вход. Повторите авторизацию.','LOGIN_REQUIRED');
-      if(!lib)await this.cookies.clear(home+'/');
       this.store.set('session',token);await this.store.flush();
       return user;
     },

@@ -37,7 +37,7 @@
     {
       "key": "remanga",
       "name": "ReManga",
-      "version": "0.0.6",
+      "version": "0.0.7",
       "minAppVersion": "0.13.6",
       "apiVersion": 2,
       "type": "comic",
