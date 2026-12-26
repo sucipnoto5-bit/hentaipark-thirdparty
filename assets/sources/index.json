@@ -11,6 +11,39 @@
       "category": "anime",
       "file": "hentaihub.js",
       "description": "Hentai (субтитры)"
+    },
+    {
+      "key": "japaneseasmr",
+      "name": "JapaneseASMR",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "apiVersion": 2,
+      "type": "voice",
+      "category": "asmr",
+      "description": "ASMR и аудио",
+      "file": "japaneseasmr.js"
+    },
+    {
+      "key": "hentailib",
+      "name": "HentaiLib",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "apiVersion": 2,
+      "type": "comic",
+      "category": "doujin",
+      "description": "Додзинси и манга",
+      "file": "hentailib.js"
+    },
+    {
+      "key": "remanga",
+      "name": "ReManga",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "apiVersion": 2,
+      "type": "comic",
+      "category": "doujin",
+      "description": "Манга и манхва",
+      "file": "remanga.js"
     }
   ]
 }
