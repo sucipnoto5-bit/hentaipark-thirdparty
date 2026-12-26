@@ -3,7 +3,7 @@
   const meta={
     "key": "japaneseasmr",
     "name": "JapaneseASMR",
-    "version": "0.0.2",
+    "version": "0.0.4",
     "minAppVersion": "0.13.6",
     "apiVersion": 2,
     "type": "voice",
@@ -152,7 +152,7 @@
       const title=text(root.querySelector('.entry-title,h2,h3'))||text(a)||attr(a,'title')||attr(img,'alt');
       const prev=items.get(id);
       if(!title&&!prev)continue;
-      items.set(id,{id,title:prev?.title||title,cover:prev?.cover||poster(img),url:work(id),mediaKind:'voice',voiceNodeType:'directory'});
+      items.set(id,{id,title:prev?.title||title,cover:prev?.cover||poster(img),url:work(id),mediaKind:'voice'});
     }
     if(!items.size&&!q&&page===1)fail('Не найдены карточки аудио. Проверьте доступ к сайту.');
     return {page,items:[...items.values()],hasNext:!!doc.querySelector('a.next,a[rel="next"],.nav-previous a,a[href*="/page/'+(page+1)+'/"]')};
@@ -160,35 +160,58 @@
   async function post(ctx,id){
     const url=work(id),doc=await get(ctx,url);
     const root=doc.querySelector('article,.entry-content,main')||doc;
-    const tracks=new Map();
-    function add(value,name){
+    const tracks=new Map(),players=new Map(),seen=new Map();
+    const mimeFormats={'video/mp4':'mp4','video/webm':'webm','audio/mp4':'m4a','audio/mpeg':'mp3','application/vnd.apple.mpegurl':'m3u8','application/x-mpegurl':'m3u8'};
+    function add(value,el){
       const src=https(value,url);
       if(!src)return;
-      const u=new URL(src),fmt=/\.(mp3|m4a|aac|wav|flac|ogg|opus|m3u8)$/i.exec(u.pathname)?.[1]?.toLowerCase();
-      if(!fmt)return;
+      const u=new URL(src),mime=attr(el,'type').toLowerCase().split(';')[0];
+      const fmt=/\.(mp3|m4a|aac|wav|flac|ogg|opus|m3u8|mp4|webm)$/i.exec(u.pathname)?.[1]?.toLowerCase()||mimeFormats[mime];
+      if(!fmt||typeof fmt!=='string')return;
+      const player=el?.closest?.('video,audio');
+      const name=attr(player,'title')||attr(el,'data-title')||attr(el,'title');
       const key=u.origin+u.pathname;
-      if(tracks.has(key))return;
+      const video=mime.startsWith('video/')||(!mime.startsWith('audio/')&&(['mp4','webm'].includes(fmt)||(fmt==='m3u8'&&player?.tagName==='VIDEO')));
       let filename=u.pathname.split('/').pop();
       try{filename=decodeURIComponent(filename)}catch(_){}
-      let code=2166136261;
-      for(let i=0;i<key.length;i++)code=Math.imul(code^key.charCodeAt(i),16777619);
-      const nodeId='track-'+(code>>>0).toString(36);
-      tracks.set(key,{id:nodeId,name:name||filename,type:'audio',url:src,format:fmt==='m3u8'?'hls':fmt});
+      // Keep mirrors and alternate codecs together, without merging numbered parts.
+      const stem=filename.replace(/\.[^.]+$/,'').toLowerCase();
+      const group=/^rj\d+$/i.test(stem)?stem:key;
+      let t=seen.get(key)||players.get(player)||tracks.get(group);
+      if(!t){
+        let code=2166136261;
+        for(let i=0;i<group.length;i++)code=Math.imul(code^group.charCodeAt(i),16777619);
+        t={id:'track-'+(code>>>0).toString(36),name:name||filename||'Запись',type:'audio',lines:[]};
+        tracks.set(group,t);
+      }
+      if(player)players.set(player,t);
+      if(video)t.type='video';
+      if(seen.has(key))return;
+      seen.set(key,t);
+      t.lines.push({url:src,format:fmt==='m3u8'?'hls':fmt,video});
     }
     function scan(v){
       const s=String(v||'').replace(/\\\//g,'/').replace(/\\u0026|&amp;/gi,'&').replace(/\\u002f/gi,'/');
-      for(const m of s.matchAll(/["']((?:https:\/\/|\/)[^"'<>\s\\]+?\.(?:mp3|m4a|aac|wav|flac|ogg|opus|m3u8)(?:\?[^"'<>\\]*)?)["']/gi))add(m[1]);
+      for(const m of s.matchAll(/["']((?:https:\/\/|\/)[^"'<>\\]+?\.(?:mp3|m4a|aac|wav|flac|ogg|opus|m3u8|mp4|webm)(?:\?[^"'<>\\]*)?)["']/gi))add(m[1]);
     }
-    for(const el of root.querySelectorAll('video, video source, audio, audio source, a[href], [data-audio], [data-src], [data-file], [data-url], [data-playlist], [data-mp3]')){
-      if(el.closest?.('.related,.advertisement,.comments-area'))continue;
-      for(const k of ['src','data-audio','data-src','data-file','data-url','data-playlist','data-mp3','href']){
-        const v=attr(el,k);
-        if(!v)continue;
-        if(/^[\[{]/.test(v))scan(v);
-        else add(v,attr(el,'data-title')||attr(el,'title'));
+    function parseElements(selector){
+      for(const el of root.querySelectorAll(selector)){
+        if(el.closest?.('.related,.advertisement,.comments-area,aside,.sidebar'))continue;
+        for(const k of ['src','data-audio','data-src','data-file','data-url','data-playlist','data-mp3','data-hls','data-video','href']){
+          const v=attr(el,k);
+          if(!v)continue;
+          if(/^[\[{]/.test(v))scan(v);
+          else add(v,el);
+        }
       }
     }
+    parseElements('video, video source, audio, audio source');
+    if(!tracks.size)parseElements('a[href],[data-audio],[data-src],[data-file],[data-url],[data-playlist],[data-mp3],[data-hls],[data-video]');
     if(!tracks.size)for(const el of doc.querySelectorAll('script:not([src])'))scan(el.textContent);
+    for(const t of tracks.values()){
+      const rank=l=>l.format==='mp4'?0:l.format==='hls'?2:1;
+      t.lines.sort((a,b)=>rank(a)-rank(b));
+    }
     const title=text(doc.querySelector('h1'))||attr(doc.querySelector('meta[property="og:title"]'),'content')||text(doc.querySelector('title'));
     if(!title)fail('Не удалось открыть запись.');
     const cover=https(attr(doc.querySelector('meta[property="og:image"]'),'content'))||poster(root.querySelector('img'));
@@ -196,7 +219,7 @@
   }
   async function resource(ctx,id,node){
     const {tracks}=await post(ctx,id);
-    const t=tracks.find(t=>t.id===node)||(node==='_'&&tracks.length===1?tracks[0]:null);
+    const t=tracks.find(t=>t.id===node)||((!node||node==='_')&&tracks.length===1?tracks[0]:null);
     if(!t)fail('Нет открытой ссылки на эту дорожку.','UNSUPPORTED');
     return t;
   }
@@ -209,8 +232,16 @@
     feed(k,req){return catalog(this,req,k)},
     search(req){return catalog(this,req)},
     async detail(id){
-      const {title,cover,url}=await post(this,id);
-      return {id,title,cover,url,mediaKind:'voice',voiceNodeType:'directory',voiceRoot:{id:'root',type:'directory',name:title}};
+      const {title,cover,url,tracks}=await post(this,id);
+      const item={id,title,cover,url,mediaKind:'voice'};
+      if(!tracks.length)return {...item,description:'В HTML нет ссылки на запись. Откройте оригинал через меню сайта.'};
+      if(tracks.length===1){
+        const type=tracks[0].type;
+        return {...item,voiceMediaForm:type+'Only',voiceNodeType:type,voiceRoot:{id:'_',type,name:title}};
+      }
+      return {...item,chapters:tracks.map(t=>({id:t.id,title:t.name})),
+        voiceTrackKinds:Object.fromEntries(tracks.map(t=>[t.id,t.type])),
+        voiceMediaForm:new Set(tracks.map(t=>t.type)).size>1?'mixed':tracks[0].type+'Only'};
     },
     async voiceDirectory(id,dir,req){
       const {tracks}=await post(this,id);
@@ -219,12 +250,13 @@
       return {items:tracks.slice(off,off+1000).map(({id,name,type})=>({id,name,type})),hasNext:tracks.length>off+1000};
     },
     async voiceResource(id,node){
-      const {url,format}=await resource(this,id,node);
+      const {url,format}=(await resource(this,id,node)).lines[0];
       return {url,format};
     },
     async videos(id,node){
-      const {url,format,name}=await resource(this,id,node);
-      return [{url,format,label:name,preferred:true,headers:{Referer:home+'/'}}];
+      const {lines}=await resource(this,id,node);
+      return lines.map(({url,format},i)=>({url,format,label:'Источник '+(i+1)+' · '+format.toUpperCase(),
+        preferred:i===0,headers:{Referer:home+'/'}}));
     }
   });
 })();
