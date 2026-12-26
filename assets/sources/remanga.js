@@ -3,7 +3,7 @@
   const meta={
     "key": "remanga",
     "name": "ReManga",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "minAppVersion": "0.13.6",
     "apiVersion": 2,
     "type": "comic",
@@ -13,6 +13,7 @@
 };
   const home='https://remanga.org';
   const lib=false;
+  const dict={"genres": [["3", "Боевые искусства"], ["5", "Гарем"], ["6", "Гендерная интрига"], ["7", "Героическое фэнтези"], ["8", "Детектив"], ["9", "Дзёсэй"], ["10", "Додзинси"], ["11", "Драма"], ["13", "История"], ["14", "Киберпанк"], ["15", "Кодомо"], ["50", "Комедия"], ["17", "Махо-сёдзё"], ["18", "Меха"], ["19", "Мистика"], ["51", "Мурим"], ["20", "Научная фантастика"], ["21", "Повседневность"], ["22", "Постапокалиптика"], ["23", "Приключения"], ["24", "Психология"], ["25", "Романтика"], ["27", "Сверхъестественное"], ["28", "Сёдзё"], ["29", "Сёдзё-ай"], ["30", "Сёнэн"], ["31", "Сёнэн-ай"], ["32", "Спорт"], ["242", "Студенты"], ["33", "Сэйнэн"], ["34", "Трагедия"], ["35", "Триллер"], ["36", "Ужасы"], ["37", "Фантастика"], ["38", "Фэнтези"], ["39", "Школьники"], ["2", "Экшен"], ["16", "Элементы юмора"], ["adultGenre", "Эротика"], ["40", "Этти"], ["41", "Юри"], ["43", "Яой"]], "categories": [["47", "Алхимия"], ["121", "Амнезия"], ["48", "Ангелы"], ["127", "Аниме"], ["26", "Антигерой"], ["49", "Антиутопия"], ["50", "Апокалипсис"], ["117", "Аристократия"], ["51", "Армия"], ["52", "Артефакты"], ["45", "Боги"], ["122", "Бои на мечах"], ["54", "Борьба за власть"], ["55", "Будущее"], ["6", "В цвете"], ["5", "Веб"], ["56", "Вестерн"], ["35", "Видеоигры"], ["57", "Владыка демонов"], ["59", "Волшебные существа"], ["60", "Воспоминания из другого мира"], ["41", "Выживание"], ["63", "ГГ женщина"], ["110", "ГГ имба"], ["64", "ГГ мужчина"], ["123", "ГГ не человек"], ["61", "Геймеры"], ["62", "Гильдии"], ["23", "Горничные"], ["125", "Грузовик-сан"], ["28", "Гяру"], ["15", "Демоны"], ["67", "Дружба"], ["8", "Ёнкома"], ["69", "Жестокий мир"], ["70", "Животные компаньоны"], ["19", "Зверолюди"], ["14", "Зомби"], ["73", "Игровые элементы"], ["115", "Исекай"], ["76", "Космос"], ["36", "Криминал"], ["16", "Кулинария"], ["18", "Культивация"], ["108", "Лоли"], ["78", "Магическая академия"], ["22", "Магия"], ["17", "Медицина"], ["79", "Месть"], ["38", "Монстры"], ["39", "Музыка"], ["80", "Навыки"], ["81", "Наёмники"], ["82", "Насилие / жестокость"], ["824", "Научпоп"], ["83", "Нежить"], ["30", "Ниндзя"], ["40", "Обратный Гарем"], ["31", "Офисные работники"], ["85", "Пародия"], ["86", "Подземелья"], ["87", "Политика"], ["32", "Полиция"], ["43", "Путешествия во времени"], ["88", "Разумные расы"], ["68", "Ранги силы"], ["13", "Реинкарнация"], ["89", "Роботы"], ["90", "Рыцари"], ["33", "Самураи"], ["10", "Сборник"], ["11", "Сингл"], ["91", "Система"], ["93", "Скрытие личности"], ["94", "Спасение мира"], ["25", "Средневековье"], ["92", "Стимпанк"], ["95", "Супер герои"], ["34", "Традиционные игры"], ["109", "Тупой ГГ"], ["111", "Умный ГГ"], ["124", "Упоротость"], ["114", "Управление территорией"], ["126", "Учебное заведение"], ["96", "Учитель / ученик"], ["adultCat", "Хентай"], ["21", "Хикикомори"], ["99", "Шантаж"]], "status": [["5", "Анонс"], ["1", "Закончен"], ["3", "Заморожен"], ["6", "Лицензировано"], ["2", "Продолжается"]]};
   const enc=encodeURIComponent;
   const pageOf=req=>Math.max(1,Math.floor(Number(req?.page)||1));
   function fail(msg,code='PARSE'){throw Park.error(code,meta.name+' — '+msg)}
@@ -40,6 +41,7 @@
     defaultFeed:'latest',feeds:[{key:'latest',label:'Обновления'}]};
   const headers={Accept:'application/json',Referer:home+'/',...(lib?{'Site-Id':'4'}:{})};
   const api=lib?'https://api.cdnlibs.org/api':'https://api.remanga.org/api/v2';
+  const homeApi='https://api.remanga.org/api';
   const cdn=lib?'https://img3.hentaicdn.org/':home+'/';
   const payload=j=>j?.content??j?.data??j;
   const keys=lib?['auth','auth_token','access_token','token']:[];
@@ -106,9 +108,9 @@
       await this.cookies.clear(api+'/');
     }
   };
-  async function request(ctx,path){
+  async function request(ctx,path,legacy=false){
     const token=await currentSession(ctx);
-    try{return await get(ctx,api+path,authHeaders(token))}
+    try{return await get(ctx,(legacy&&!lib?homeApi:api)+path,authHeaders(token))}
     catch(e){
       if(e.code==='LOGIN_REQUIRED'||(lib&&!token&&path.includes('/chapter?')&&e.code==='NOT_FOUND'))
         fail('Откройте «Аккаунт сайта», войдите и повторите действие.','LOGIN_REQUIRED');
@@ -143,12 +145,92 @@
     return {id,title,mediaKind:'comic',url:home+(lib?'/ru/manga/':'/manga/')+enc(id)+(lib?'':'/main'),
       cover:https(typeof img==='string'?img:img?.default||img?.high||img?.mid||img?.thumbnail||img?.low,lib?'https://cover.cdnlibs.org/':home+'/')};
   }
+  const labels={genres:'Жанры',categories:'Категории',tags:'Теги',country:'Страна',types:'Тип',format:'Формат выпуска',status:'Статус тайтла',scanlate_status:'Статус перевода',extra_release_status:'Дополнительные главы'};
+  const options=[];
+  const multi=(key,label,rows)=>options.push({key,label,type:'multi',default:[],values:rows.map(([value,label])=>({value,label}))});
+  const toggle=(key,label,initial=false)=>options.push({key,label,type:'switch',default:initial});
+  const second=lib?'tags':'categories';
+  for(const key of Object.keys(labels))if(dict[key])multi(key,labels[key],dict[key]);
+  for(const key of ['genres',second]){
+    toggle(key+'Strict',labels[key]+' · нужны все выбранные',true);
+    multi('omit_'+key,'Исключить · '+labels[key],dict[key]);
+  }
+  const flags={long_no_translation:'Нет иммунитета',has_droppable_cards:'Есть карты',has_voice:'Есть озвучка'};
+  const ranges={chap_count:'Глав',year:'Год релиза',rating:'Оценка',rate:'Количество оценок'};
+  if(lib){
+    for(const [key,label] of Object.entries(ranges))for(const bound of ['min','max'])
+      options.push({key:key+'_'+bound,label:label+(bound==='min'?' от':' до'),type:'text',default:''});
+    for(const key of Object.keys(flags))toggle(key,flags[key]);
+    options.push({key:'folder',label:'Мои списки · после входа',type:'select',dynamic:true,values:[],default:''});
+  }
+  async function folders(ctx){
+    const token=await currentSession(ctx);
+    if(!token)return [];
+    const data=payload(await request(ctx,'/auth/me'));
+    const user=data?.user||data?.profile||data;
+    const uid=valid(user?.id||user?.user_id);
+    const rows=list(await request(ctx,'/bookmarks/folder/'+uid));
+    return rows.filter(x=>x.site_ids?.includes(4)&&x.name&&/^\d+$/.test(String(x.id)))
+      .map(x=>({value:String(x.id),label:plain(x.name).slice(0,256)}));
+  }
+  const enabled=v=>v===true||v===1||v==='true'||v==='1';
+  async function queryFilters(ctx,f){
+    const out=[];
+    const add=(k,v)=>out.push('&'+k+'='+enc(String(v)));
+    let forms;
+    for(const key of Object.keys(dict)){
+      const used=new Set();
+      for(const omit of [false,true]){
+        if(omit&&key!=='genres'&&key!==second)continue;
+        const values=f[(omit?'omit_':'')+key]||[];
+        if(!Array.isArray(values))fail('Проверьте фильтр «'+labels[key]+'».');
+        for(const v of new Set(values.map(String))){
+          const row=dict[key].find(x=>x[0]===v);
+          if(!row)fail('Неизвестное значение фильтра «'+labels[key]+'».');
+          if(used.has(v))fail('Пункт «'+row[1]+'» одновременно выбран и исключён.');
+          used.add(v);
+          let id=v;
+          if(!lib&&v.startsWith('adult')){
+            if(!forms)forms=payload(await request(ctx,'/forms/titles/?get=genres&get=categories',true));
+            id=forms?.[key]?.find(x=>x.name===row[1])?.id;
+            if(!/^\d+$/.test(String(id)))fail('ReManga не вернула «'+row[1]+'» для текущего аккаунта. Снимите этот фильтр.','UNSUPPORTED');
+          }
+          add(lib?key+(omit?'_exclude':'')+'[]':(omit?'exclude_':'')+key,id);
+        }
+      }
+      if((key==='genres'||key===second)&&f[key]?.length>1&&!enabled(f[key+'Strict']??true)){
+        if(lib)add(key+'_soft_search',1);
+        else add('unstrict_search_fields',key);
+      }
+    }
+    if(lib){
+      for(const key of Object.keys(ranges)){
+        let min;
+        for(const bound of ['min','max']){
+          const k=key+'_'+bound,s=String(f[k]??'').trim().replace(',','.');
+          if(!s)continue;
+          const n=Number(s);
+          if(!/^\d{1,9}(?:\.\d{1,2})?$/.test(s)||(key==='rating'?n>10:!Number.isInteger(n))||(key==='year'&&(n<1||n>9999)))fail('Некорректное значение «'+ranges[key]+'».');
+          if(bound==='min')min=n;
+          else if(min!==undefined&&min>n)fail('Проверьте границы «'+ranges[key]+'».');
+          add(k,n);
+        }
+      }
+      for(const key of Object.keys(flags))if(enabled(f[key]))add(key,1);
+      if(f.folder){
+        if(!(await folders(ctx)).some(x=>x.value===String(f.folder)))fail('Выберите свой список заново.');
+        add('bookmarks[]',f.folder);
+      }
+    }
+    return out.join('');
+  }
   async function catalog(ctx,req,sort){
-    const page=pageOf(req), q=String(req?.keyword||'').trim();
+    const page=pageOf(req),q=String(req?.keyword||'').trim();
+    const filters=await queryFilters(ctx,req?.filters||req?.options||{});
     const path=lib?'/manga?site_id[]=4&page='+page+(q?'&q='+enc(q):'&sort_by='+(sort==='popular'?'views':'last_chapter_at')+'&sort_type=desc'):
-      (q?'/search/?field=titles&query='+enc(q):'/search/catalog/?content=manga&ordering='+(sort==='popular'?'-views':'-chapter_date'))+'&count=30&page='+page;
-    const j=await request(ctx,path),rows=list(j);
-    const items=rows.filter(o=>!lib||!o.site_id||Number(o.site_id)===4).map(card);
+      (q&&!filters?'/search/?field=titles&query='+enc(q):'/search/catalog/?content=manga'+(q?'&search='+enc(q):'&ordering='+(sort==='popular'?'-views':'-chapter_date')))+'&count=30&page='+page;
+    const j=await request(ctx,path+filters),rows=list(j);
+    const items=rows.filter(o=>!lib||Number(o.site_id??o.site??4)===4).map(card);
     return {items,page,hasNext:rows.length>0&&more(j,page,rows.length,lib?60:30)};
   }
   const unlocked=c=>(!c.is_paid||c.is_bought===true||c.free_access===true)&&!c.is_locked&&!c.is_unavailable;
@@ -185,7 +267,9 @@
     return [...result.values()].sort((a,b)=>a.order-b.order||a.n-b.n).map(({id,title})=>({id,title}));
   }
   Park.register({...base,account,domains:lib?['hentailib.me','cdnlibs.org']:['remanga.org'],
-    feeds:[...base.feeds,{key:'popular',label:'Популярное'}],
+    feeds:[...base.feeds,{key:'popular',label:'Популярное'}].map(feed=>({...feed,options})),
+    searchFilters:options,
+    ...(lib?{filterOptions(){return folders(this)}}:{}),
     feed(key,req){return catalog(this,req,key)},
     search(req){return catalog(this,req,'latest')},
     async detail(value){
