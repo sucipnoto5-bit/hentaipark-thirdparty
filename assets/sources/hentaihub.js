@@ -15,7 +15,8 @@
     media: {
       mode: 'native',
       origin: 'https://v4.hentai-hub.net',
-      scope: 'session', domains: ['v4.hentai-hub.net','hentai-hub.net','cdn2.hentaigo.me']
+      scope: 'session',
+      domains: ['v4.hentai-hub.net', 'hentai-hub.net', 'cdn2.hentaigo.me']
     }
   };
 
@@ -80,7 +81,7 @@
   ];
 
   Park.register(Object.assign({}, CFG, {
-    version: '0.0.21',
+    version: '0.0.22',
     settings: [{key:'sitePlayer',type:'switch',label:'Открывать плеер сайта',default:false}],
     account: {
       type: 'password',
@@ -202,7 +203,9 @@
     type: 'video',
     category: 'anime',
     network: {
-      mode: 'auto', origin: CFG.BASE, vpnHint: false,
+      mode: 'auto',
+      origin: CFG.BASE,
+      vpnHint: false,
       confirmation: {
         selector: '#age-gate, .age-gate, #age_gate, [id*="age-verif" i], [class*="age-verif" i], #canvasCaptcha, #patternCaptcha, .captcha-container, .captcha-image',
         readySelector: '#dle-content, .main-container, .card-poster, .recent_up_main'
@@ -212,13 +215,20 @@
     checkAccess(res, url) {
       if (typeof res?.body !== 'string' || !/^\s*</.test(res.body)) return;
       const doc = parseHtml(res.body);
-      const title = textOf(doc?.querySelector('title')).replace(/\s+/g, ' ');
-      const text = textOf(doc?.querySelector('body')).replace(/\s+/g, ' ');
-      if (/подтвердите возраст|подтверждение возраста|age verification/i.test(title) ||
-          (/мне исполнилось 18 лет/i.test(text) && /закрашенные точки|сайт для взрослых/i.test(text))) {
-        throw Park.error('CONFIRM_REQUIRED', '请在站点页面完成年龄确认后重试', { url: res.url || url });
+      if (!doc) return;
+      const title = textOf(doc.querySelector('title')).replace(/\s+/g, ' ');
+      const text = textOf(doc.querySelector('body')).replace(/\s+/g, ' ');
+      if (
+        /подтвердите возраст|подтверждение возраста|age verification/i.test(title) ||
+        (/мне исполнилось 18 лет/i.test(text) && /закрашенные точки|сайт для взрослых/i.test(text))
+      ) {
+        const targetUrl = res.url || url || (this.BASE + '/');
+        throw Park.error('CONFIRM_REQUIRED', 'Подтвердите возраст на сайте и повторите попытку.', {
+          url: targetUrl
+        });
       }
     },
+
     defaultFeed: 'home',
     feeds: [
       { key: 'latest', label: 'Новые', options },
@@ -245,6 +255,7 @@
       this.checkAccess(res,url);
       if (res?.ok && typeof res.body==='string') {
         const doc = parseHtml(res.body);
+        if (!doc) return [...names].slice(0,500).map(label=>({label,value:label}));
         const labels = new Map([...doc.querySelectorAll('label[for]')].map(l=>[l.getAttribute('for'),l]));
         for (const el of doc.querySelectorAll('input[type="checkbox"], [data-tag], [data-tag-id]')) {
           const label=el.closest('label') || labels.get(el.id);
@@ -455,6 +466,7 @@
         headers:{Referer:url,'X-Requested-With':'XMLHttpRequest'},
         form:{params,user_hash:hash},followRedirects:false
       });
+      this.checkAccess(res,url);
       if (!res?.ok || typeof res.body!=='string') throw new Error('HentaiHub: ошибка рейтинга HTTP '+res?.status);
       const {items}=this.parseCards(res.body);
       if (!items.length) throw new Error('HentaiHub: рейтинг пуст. Проверьте доступ через «Как на сайте».');
@@ -463,7 +475,6 @@
 
     async feed(key, req) {
       if (key === 'home') {
-        // With no user filters, keep the original document navigation for manual verification.
         const f=req?.options || {};
         const filtered=(f.sorting && f.sorting!=='feed') ||
           ['quickTags','tags','studios','extraStudio','extraTags','preset'].some(k=>
@@ -521,13 +532,7 @@
       if (this.config?.sitePlayer === true) return fallback();
       const expected=/^(\d+)(?:-|$)/.exec(this.slug(url))?.[1];
       if (!expected) return fallback();
-      // Сайт хранит прямые MP4-файлы эпизода по номеру тайтла.
-      const direct=[];
-      for (const quality of [1080,720,480,360,240]) {
-        direct.push({url:this.CDN+'//videos/'+expected+'/'+expected+'_video_subs_'+quality+'.mp4',quality,label:'Субтитры · '+quality+'p',format:'mp4',headers:{Referer:url}});
-        direct.push({url:this.CDN+'/videos/'+expected+'/'+expected+'_subs_'+quality+'.mp4',quality,label:'Субтитры · '+quality+'p',format:'mp4',headers:{Referer:url}});
-      }
-      if (direct.length) return direct.sort((a,b)=>b.quality-a.quality);
+
       const {doc}=await this.readTitle(url);
       const streams=new Map();
       const collect=(raw)=>{
@@ -535,7 +540,6 @@
         let u;
         try { u=new URL(raw,url); } catch (_) { return; }
         if (u.protocol!=='https:' || u.username || u.password || u.port || !this.domains.includes(u.hostname)) return;
-        // Используем только прямые файлы эпизодов. Общий video-тег может быть рекламой или загрузчиком.
         const match=
           /^\/videos\/(\d+)\/\1_(subs|rus|raw)_(2160|1440|1080|720|480|360|240)p?\.(mp4|m3u8)$/i.exec(u.pathname) ||
           /^\/(\d+)_(subs|rus|raw)_(2160|1440|1080|720|480|360|240)p?\.(mp4|m3u8)$/i.exec(u.pathname) ||
@@ -551,36 +555,52 @@
         }
         const quality=Number(height);
         const name=track.toLowerCase()==='subs'?'Субтитры':track.toLowerCase()==='rus'?'Озвучка':'Без дорожки';
-        streams.set(u.href,{group,url:u.href,quality,label:name+' · '+quality+'p',
-          format:ext.toLowerCase()==='m3u8'?'hls':'mp4',headers:{Referer:url}});
+        streams.set(u.href,{
+          group,
+          url:u.href,
+          quality,
+          label:name+' · '+quality+'p',
+          format:ext.toLowerCase()==='m3u8'?'hls':'mp4',
+          headers:{Referer:url, Origin:this.BASE}
+        });
       };
-      for (const el of doc.querySelectorAll('video,source,[data-file],[data-video],meta[property^="og:video"]')) {
-        if (el.closest('[data-preview],.preview,.trailer,.advertisement,.related')) continue;
-        for (const attr of ['src','data-src','data-file','data-video','content']) collect(el.getAttribute(attr));
+
+      if (doc) {
+        for (const el of doc.querySelectorAll('video,source,[data-file],[data-video],meta[property^="og:video"]')) {
+          if (el.closest('[data-preview],.preview,.trailer,.advertisement,.related')) continue;
+          for (const attr of ['src','data-src','data-file','data-video','content']) collect(el.getAttribute(attr));
+        }
+        const scan=text=>{
+          const data=String(text).replace(/\\\//g,'/').replace(/\\u002f/gi,'/').replace(/\\u0026/gi,'&').replace(/&amp;/g,'&');
+          for (const m of data.matchAll(/(?:^|["'\s=\]])((?:https?:)?\/\/[^"'\s<>\\,]+|\/[^"'\s<>\\,]*_video_(?:raw|subs|rus)_\d+(?:p)?\.(?:mp4|m3u8)|\/videos\/[^"'\s<>\\,]+)/gi)) collect(m[1]);
+        };
+        for (const el of doc.querySelectorAll('script,[data-setup],[data-playlist],[data-player],[data-file]')) {
+          if (el.closest('.preview,.trailer,.advertisement,.related')) continue;
+          if (el.tagName==='SCRIPT') scan(el.textContent);
+          for (const k of ['data-setup','data-playlist','data-player','data-file']) if (el.hasAttribute(k)) scan(el.getAttribute(k));
+        }
       }
-      const scan=text=>{
-        const data=String(text).replace(/\\\//g,'/').replace(/\\u002f/gi,'/').replace(/\\u0026/gi,'&').replace(/&amp;/g,'&');
-        for (const m of data.matchAll(/(?:^|["'\s=\]])((?:https?:)?\/\/[^"'\s<>\\,]+|\/[^"'\s<>\\,]*_video_(?:raw|subs|rus)_\d+(?:p)?\.(?:mp4|m3u8)|\/videos\/[^"'\s<>\\,]+)/gi)) collect(m[1]);
-      };
-      for (const el of doc.querySelectorAll('script,[data-setup],[data-playlist],[data-player],[data-file]')) {
-        if (el.closest('.preview,.trailer,.advertisement,.related')) continue;
-        if (el.tagName==='SCRIPT') scan(el.textContent);
-        for (const k of ['data-setup','data-playlist','data-player','data-file']) if (el.hasAttribute(k)) scan(el.getAttribute(k));
-      }
+
       let selected=[...streams.values()].filter(item=>item.group===expected);
       if (!selected.length) {
-        // Подтверждаем варианты с указанными в браузере raw/subs форматами без загрузки полного ролика.
         const candidates=[];
-        for (const quality of [1080,720,480,360]) {
-          candidates.push(this.CDN+'/'+expected+'_video_raw_'+quality+'.mp4');
-          candidates.push(this.CDN+'/videos/'+expected+'/'+expected+'_subs_'+quality+'.mp4');
+        for (const quality of [1080,720,480,360,240]) {
           candidates.push(this.CDN+'/'+expected+'_subs_'+quality+'.mp4');
+          candidates.push(this.CDN+'/videos/'+expected+'/'+expected+'_subs_'+quality+'.mp4');
+          candidates.push(this.CDN+'/videos/'+expected+'/'+expected+'_video_subs_'+quality+'.mp4');
+          candidates.push(this.CDN+'/'+expected+'_video_raw_'+quality+'.mp4');
           candidates.push(this.CDN+'/videos/'+expected+'/'+expected+'_rus_'+quality+'.mp4');
         }
         for (const candidate of candidates) {
           try {
-            const head=await this.http.request({url:candidate,method:'HEAD',mode:'native',
-              headers:{Referer:url},followRedirects:false,timeout:3000});
+            const head=await this.http.request({
+              url:candidate,
+              method:'HEAD',
+              mode:'native',
+              headers:{Referer:url, Origin:this.BASE},
+              followRedirects:false,
+              timeout:3000
+            });
             const headers=Object.fromEntries(Object.entries(head.headers||{}).map(([k,v])=>[k.toLowerCase(),v]));
             const length=Number(headers['content-length']);
             const isVideo=/^video\/mp4\b/i.test(headers['content-type']||'');
@@ -590,6 +610,7 @@
         }
         selected=[...streams.values()].filter(item=>item.group===expected);
       }
+
       if (!selected.length) return fallback();
       return selected.sort((a,b)=>b.quality-a.quality || Number(b.url.includes('_subs_'))-Number(a.url.includes('_subs_'))).map(({group,...item})=>item);
     },
